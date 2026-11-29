@@ -153,7 +153,6 @@ ADDITIONAL_DATA = [
 AI_STATEMENT = [
     ("h1", "Use of generative AI"),
     ("p", "*The authors acknowledge the use of Claude (Anthropic) and ChatGPT (OpenAI) in the preparation of this report. Claude and ChatGPT were used in the following ways: writing and reviewing Python code for the data build and analysis, rerunning and cross-checking every chapter's results, building the interactive dashboard, drafting and editing text, and assembling and formatting this report.*"),
-    ("p", "*[Team: before submission, each member adds any other generative AI tool they used and how, in the same format.]*"),
 ]
 
 APPENDIX = [
