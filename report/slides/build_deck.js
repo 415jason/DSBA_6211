@@ -5,7 +5,8 @@ const pptxgen = require("pptxgenjs");
 const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const OUT = path.join(ROOT, "report", "Broward_Airbnb_Presentation.pptx");
+const DECK = process.env.DECK || "main"; // "main" = the 11-slide talk, "backup" = detail slides for questions
+const OUT = path.join(ROOT, "report", DECK === "backup" ? "Broward_Airbnb_Backup_Slides.pptx" : "Broward_Airbnb_Presentation.pptx");
 const IMG = (p) => path.join(ROOT, p);
 
 // Coastal palette: deep Atlantic teal dominates, sunset coral is the one sharp accent
@@ -93,6 +94,7 @@ function slideIn(master, section) {
   return pres.addSlide({ masterName: master, sectionTitle: section });
 }
 
+if (DECK === "main") {
 // ================================================================== 1. Title
 {
   const s = slideIn("TITLE", "Opening");
@@ -139,7 +141,7 @@ function slideIn(master, section) {
     { text: "15,698-listing standard sample; every decision logged", options: { bullet: true } },
   ], { x: 9.15, y: 1.75, w: 3.4, h: 4.0, fontSize: 13.5, color: WHITE, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true });
   takeaway(s, "Bookings and revenue are Inside Airbnb estimates built from reviews; Airbnb does not publish bookings", 6.05);
-  s.addNotes("Presenter: Tim (about 1 minute).\n\nThis market is concentrated: hosts with ten or more listings, which we call professional operators or pros, are only 11% of host accounts but run 49% of the listings. So we framed the project around an independent host, or someone thinking of becoming one, with three questions: who wins, how an independent can compete, and whether it is still worth getting in. Along the way we answer the project description's questions on supply, demand, comments, seasons, neighborhoods and drivers.\n\nOn the right is our data: four Inside Airbnb scrapes and more than 835,000 reviews, plus five outside sources, all joined in one shared build so every chapter uses the same listings and definitions. One caveat for the whole talk: Airbnb does not publish bookings, so nights and revenue are estimates from reviews. Source: report Project summary and Data and methods. Backup: slide 13.");
+  s.addNotes("Presenter: Tim (about 1 minute).\n\nThis market is concentrated: hosts with ten or more listings, which we call professional operators or pros, are only 11% of host accounts but run 49% of the listings. So we framed the project around an independent host, or someone thinking of becoming one, with three questions: who wins, how an independent can compete, and whether it is still worth getting in. Along the way we answer the project description's questions on supply, demand, comments, seasons, neighborhoods and drivers.\n\nOn the right is our data: four Inside Airbnb scrapes and more than 835,000 reviews, plus five outside sources, all joined in one shared build so every chapter uses the same listings and definitions. One caveat for the whole talk: Airbnb does not publish bookings, so nights and revenue are estimates from reviews. Source: report Project summary and Data and methods. Backup file: slide 2.");
 }
 
 // ================================================================== M3. Ch1 market
@@ -164,7 +166,7 @@ function slideIn(master, section) {
     s.addText([{ text: a + "   ", options: { bold: true } }, { text: b, options: { fontSize: 12.5 } }], { x: 8.4, y, w: 4.2, h: 0.82, fontSize: 14, color: INK, margin: 0, valign: "middle", isTextBox: true });
   });
   takeaway(s, "Income is concentrated December to May, and listings 1 to 3 miles inland book best", 6.05);
-  s.addNotes("Presenter: Harper (about 1 minute 15 seconds).\n\nSupply grew 7.3% from December to September, to 17,630 listings, but a quarter of the December listings were gone nine months later and pros made more than half of the new ones. Reviews grew 22% year over year, but so did the number of listings reviewed, so the typical listing is no busier than before: the median active listing books about 72 nights a year.\n\nDemand is strongly seasonal: March peaks at 131, September bottoms at 74, the peak of hurricane season. December through May runs about 10% above average.\n\nThe county splits into three submarkets. Beachfront towers like Hallandale Beach are the most crowded and most professionalized and book the fewest nights. Inland neighborhoods one to three miles from the coast, led by independents, book the most. Source: report Chapter 1. Backup: slides 14 and 15.");
+  s.addNotes("Presenter: Harper (about 1 minute 15 seconds).\n\nSupply grew 7.3% from December to September, to 17,630 listings, but a quarter of the December listings were gone nine months later and pros made more than half of the new ones. Reviews grew 22% year over year, but so did the number of listings reviewed, so the typical listing is no busier than before: the median active listing books about 72 nights a year.\n\nDemand is strongly seasonal: March peaks at 131, September bottoms at 74, the peak of hurricane season. December through May runs about 10% above average.\n\nThe county splits into three submarkets. Beachfront towers like Hallandale Beach are the most crowded and most professionalized and book the fewest nights. Inland neighborhoods one to three miles from the coast, led by independents, book the most. Source: report Chapter 1. Backup file: slides 3 and 4.");
 }
 
 // ================================================================== M4. Ch2 who wins
@@ -204,7 +206,7 @@ function slideIn(master, section) {
     showTitle: true, title: "Topics in the 10,542 negative reviews (% mentioning)", showLegend: false, ...AX, objectName: "negative topics chart",
   });
   takeaway(s, "Pros get twice the share of negative reviews (3.5% vs 1.7%); a well-kept unit is how independents compete", 6.05);
-  s.addNotes("Presenter: Matthew (about 1 minute 15 seconds).\n\nWe scored almost 400,000 English reviews with VADER, a rule-based sentiment tool that rates text from minus 1 to plus 1. About 96% of reviews are positive, so the differences are at the margin, but they are consistent. Weighting each listing equally, single-listing hosts average 0.819, small hosts 0.800 and pros 0.758, and pros get about twice the share of negative reviews, 3.5% against 1.7%. The ranking holds in every month we plotted.\n\nIn the negative reviews, amenities lead at 48%, then communication and cleanliness. Reading a sample, the complaints are concrete: broken air conditioning, dirty rooms, missing supplies, surprise parking fees. These are things an independent host controls. Source: report Chapter 3, Figures 3.1 and 3.2. Backup: slides 16 and 17.");
+  s.addNotes("Presenter: Matthew (about 1 minute 15 seconds).\n\nWe scored almost 400,000 English reviews with VADER, a rule-based sentiment tool that rates text from minus 1 to plus 1. About 96% of reviews are positive, so the differences are at the margin, but they are consistent. Weighting each listing equally, single-listing hosts average 0.819, small hosts 0.800 and pros 0.758, and pros get about twice the share of negative reviews, 3.5% against 1.7%. The ranking holds in every month we plotted.\n\nIn the negative reviews, amenities lead at 48%, then communication and cleanliness. Reading a sample, the complaints are concrete: broken air conditioning, dirty rooms, missing supplies, surprise parking fees. These are things an independent host controls. Source: report Chapter 3, Figures 3.1 and 3.2. Backup file: slides 5 and 6.");
 }
 
 // ================================================================== M6. Ch4 drivers and price
@@ -219,7 +221,7 @@ function slideIn(master, section) {
   card(s, 8.55, 4.5, 4.15, 1.35, DEEP, "price stat");
   s.addText([{ text: "-7.5 nights", options: { fontSize: 28, bold: true, color: SAND, fontFace: "Cambria", breakLine: true } }, { text: "a year when priced 20% above look-alike listings", options: { fontSize: 13, color: WHITE } }], { x: 8.75, y: 4.55, w: 3.8, h: 1.25, margin: 0, valign: "middle", isTextBox: true });
   takeaway(s, "What an independent controls: easy check-in, parking, the right location, and a price near look-alikes", 6.05);
-  s.addNotes("Presenter: Jason (about 1 minute 15 seconds).\n\nTo find what drives performance we used two indicators, estimated occupancy and revenue per bedroom, so different-size properties compare fairly. We compared several models with cross-validation, always testing on hosts the model never saw, and a random forest did best. Distance to the beach and self check-in lead for occupancy; self check-in, city and stadium distance lead for revenue. The model explains about a quarter of occupancy, so it is a benchmark, not a forecast. In the regression, free parking goes with about 4.2 more points of occupancy and a workspace with 2.3.\n\nOn price: a listing priced 20% above the median of look-alike listings books about 7.5 fewer nights a year, and gains almost nothing in ratings. We found no reliable price sweet spot. Source: report Chapter 4, Figures 2.2 and 2.3. Backup: slides 18 and 19.");
+  s.addNotes("Presenter: Jason (about 1 minute 15 seconds).\n\nTo find what drives performance we used two indicators, estimated occupancy and revenue per bedroom, so different-size properties compare fairly. We compared several models with cross-validation, always testing on hosts the model never saw, and a random forest did best. Distance to the beach and self check-in lead for occupancy; self check-in, city and stadium distance lead for revenue. The model explains about a quarter of occupancy, so it is a benchmark, not a forecast. In the regression, free parking goes with about 4.2 more points of occupancy and a workspace with 2.3.\n\nOn price: a listing priced 20% above the median of look-alike listings books about 7.5 fewer nights a year, and gains almost nothing in ratings. We found no reliable price sweet spot. Source: report Chapter 4, Figures 2.2 and 2.3. Backup file: slides 7 and 8.");
 }
 
 // ================================================================== M7. Ch5 World Cup
@@ -239,7 +241,7 @@ function slideIn(master, section) {
   stat(s, 8.15, 3.05, 4.55, 1.3, "about 1%", "of reviews in the tournament window mention the World Cup", DEEP, MIST, 28);
   stat(s, 8.15, 4.5, 4.55, 1.3, "+0.01", "extra gain for the 464 listings that marketed the World Cup: none", DEEP, MIST, 28);
   takeaway(s, "Do not buy or price a property around a one-off event; it adds a few good nights, not a year of income", 6.05);
-  s.addNotes("Presenter: Tim (about 1 minute 15 seconds).\n\nHard Rock Stadium, just south of the county line, hosted seven World Cup matches. Big events are the most common reason people give for buying a short-term rental, so we used it as a stress test.\n\nUsing difference-in-differences, near versus far listings before and during the event, near-stadium listings already had about 3.6 more points of their tournament nights taken three weeks after the December draw, more on match nights. Placebo windows moved only 1 to 2 points, so it is real. But it was small: fans were about 1% of reviews, there was no late rush, and hosts who raised prices filled fewer nights. The 464 listings that put the World Cup in their title were already growing faster before; the change during the event was essentially zero. Source: report Chapter 5. Backup: slides 20 and 21.");
+  s.addNotes("Presenter: Tim (about 1 minute 15 seconds).\n\nHard Rock Stadium, just south of the county line, hosted seven World Cup matches. Big events are the most common reason people give for buying a short-term rental, so we used it as a stress test.\n\nUsing difference-in-differences, near versus far listings before and during the event, near-stadium listings already had about 3.6 more points of their tournament nights taken three weeks after the December draw, more on match nights. Placebo windows moved only 1 to 2 points, so it is real. But it was small: fans were about 1% of reviews, there was no late rush, and hosts who raised prices filled fewer nights. The 464 listings that put the World Cup in their title were already growing faster before; the change during the event was essentially zero. Source: report Chapter 5. Backup file: slides 9 and 10.");
 }
 
 // ================================================================== M8. Ch6 worth it
@@ -260,7 +262,7 @@ function slideIn(master, section) {
     { text: "3BR house run in the top quarter: the one case that covers its costs", options: { bullet: true } },
   ], { x: 7.75, y: 3.4, w: 4.8, h: 2.35, fontSize: 14.5, color: INK, margin: 0, valign: "middle", paraSpaceAfter: 8, isTextBox: true });
   takeaway(s, "Break-even takes 129 to 153 nights a year; the median established listing books 36 to 96", 6.05);
-  s.addNotes("Presenter: Chris (about 1 minute 15 seconds).\n\nChapter 6 asks the newcomer's question: if I buy a place today and list it, does it pay? We built a break-even model for a 1BR condo, a 2BR condo and a 3BR house, each priced in its own ZIP. At the September rate of 6.86% with 20% down, the median established listing falls short every month even before HOA fees: about $980, $2,060 and $1,530. Only 22% to 25% of established listings cover their costs.\n\nAnd those are survivors. Of listings that had no reviews in December, only about one in four was earning nine months later. Compared with renting on a 12-month lease, a condo does no better even at top-quarter Airbnb performance; a top-quarter house is the one case that works. Source: report Chapter 6. Backup: slides 22 and 23.");
+  s.addNotes("Presenter: Chris (about 1 minute 15 seconds).\n\nChapter 6 asks the newcomer's question: if I buy a place today and list it, does it pay? We built a break-even model for a 1BR condo, a 2BR condo and a 3BR house, each priced in its own ZIP. At the September rate of 6.86% with 20% down, the median established listing falls short every month even before HOA fees: about $980, $2,060 and $1,530. Only 22% to 25% of established listings cover their costs.\n\nAnd those are survivors. Of listings that had no reviews in December, only about one in four was earning nine months later. Compared with renting on a 12-month lease, a condo does no better even at top-quarter Airbnb performance; a top-quarter house is the one case that works. Source: report Chapter 6. Backup file: slides 11 and 12.");
 }
 
 // ================================================================== 15. Answers
@@ -313,12 +315,15 @@ function slideIn(master, section) {
 
 // ================================================================== Backup slides (detail for Q&A)
 BACKUP = true;
+} // end main deck
+
+if (DECK === "backup") {
 // ================================================================== Backup divider
 {
   const s = slideIn("DARK", "Backup");
   s.addText("BACKUP SLIDES", { placeholder: "kicker" });
   s.addText("Detail for questions", { placeholder: "title" });
-  s.addText("Not presented. Each chapter's full slides, in report order, for answering questions.", { x: M, y: 2.3, w: 9, h: 0.6, fontSize: 18, color: PALE, margin: 0, isTextBox: true });
+  s.addText("Not presented. Who Wins Broward County's Airbnb Market? Detail slides for each chapter, in report order, for answering questions.", { x: M, y: 2.3, w: 9, h: 0.6, fontSize: 18, color: PALE, margin: 0, isTextBox: true });
   s.addNotes("End of the talk. These slides are only for answering questions.");
 }
 // ================================================================== 3. Data and methods
@@ -543,6 +548,8 @@ BACKUP = true;
   takeaway(s, "Established listings are survivors; a brand-new listing starts with worse odds than the medians suggest", 6.05);
   s.addNotes("Presenter: Chris (about 1 minute).\n\nThose medians come from established listings, which are survivors. So we tracked listings from December to September. Of the listings that had no reviews yet in December, about a third were gone nine months later, 41% still had no bookings, and only about one in four was earning.\n\nWe also compared Airbnb with simply renting the unit on a 12-month lease, using HUD fair market rents adjusted to each ZIP. For a condo, even a top-quarter Airbnb does no better than a lease. A 3BR house run in the top quarter is the one case that covers its costs. Source: report Chapter 6, Figures 6.3 and 6.5.");
 }
+
+} // end backup deck
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
