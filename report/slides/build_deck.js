@@ -156,7 +156,7 @@ if (DECK === "main") {
 // ================================================================== M3. Ch1 market
 {
   const s = slideIn("CONTENT", "Chapters");
-  head(s, "CHAPTER 1  |  MARKET OVERVIEW", "A seasonal market, most crowded at the beach");
+  head(s, "CHAPTER 1  |  MARKET OVERVIEW", "Demand peaks in March; crowded beach towers book the least");
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const idx = [99.7, 100.1, 130.6, 112.8, 103.6, 90.2, 100.0, 86.5, 73.6, 92.7, 97.5, 112.7];
   chart(s, "bar", [{ name: "Seasonal index", labels: months, values: idx }], {
@@ -181,7 +181,7 @@ if (DECK === "main") {
 // ================================================================== M4. Ch2 who wins
 {
   const s = slideIn("CONTENT", "Chapters");
-  head(s, "CHAPTER 2  |  HOST COMPETITION", "Independents' booking edge vanishes for similar listings");
+  head(s, "CHAPTER 2  |  HOST COMPETITION", "Among similar listings, single hosts book as well as pros");
   chart(s, "bar", [
     { name: "Raw difference", labels: ["Single hosts", "Small hosts (2 to 9)"], values: [4.16, 6.42] },
     { name: "Comparing similar listings", labels: ["Single hosts", "Small hosts (2 to 9)"], values: [0.05, 2.07] },
@@ -190,7 +190,7 @@ if (DECK === "main") {
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.00", valAxisMinVal: 0, valAxisMaxVal: 8, valAxisMajorUnit: 2,
     showTitle: true, title: "Occupancy advantage over pros, percentage points of the year", showLegend: true, legendPos: "b", ...AX, objectName: "occupancy gap chart",
   });
-  stat(s, 8.15, 1.6, 4.55, 1.45, "+0.05 pts", "single-host gap after controls (95% interval -1.8 to +1.9): no real difference");
+  stat(s, 8.15, 1.6, 4.55, 1.45, "+0.05 pts", "single-host gap after controls (likely range -1.8 to +1.9 points): no real difference");
   stat(s, 8.15, 3.2, 4.55, 1.45, "+2.1 pts", "small hosts keep a modest lead, about 8 nights a year", TEAL);
   s.addText("Controls: same city, room type, size, distance to the beach and amenities. No host type wins on both occupancy and revenue per bedroom.", { x: 8.15, y: 4.8, w: 4.55, h: 1.05, fontSize: 12.5, color: SLATE, margin: 0, valign: "top", isTextBox: true });
   takeaway(s, "Pros cluster in crowded beachfront towers; that, not scale, explains their lower bookings", 6.05);
@@ -200,21 +200,22 @@ if (DECK === "main") {
 // ================================================================== M5. Ch3 guests
 {
   const s = slideIn("CONTENT", "Chapters");
-  head(s, "CHAPTER 3  |  WHAT GUESTS SAY", "Guests favor independents and complain about the unit");
+  head(s, "CHAPTER 3  |  WHAT GUESTS SAY", "Independents get warmer reviews and half the complaints");
   const tiers = ["Single", "Small (2 to 9)", "Pro (10+)"];
   chart(s, "bar", [{ name: "Average sentiment", labels: tiers, values: [0.819, 0.800, 0.758] }], {
-    x: M, y: 1.6, w: 5.6, h: 4.3, barDir: "col", barGapWidthPct: 55, chartColors: [C_SINGLE, C_SMALL, C_PRO],
+    x: M, y: 1.6, w: 5.6, h: 4.0, barDir: "col", barGapWidthPct: 55, chartColors: [C_SINGLE, C_SMALL, C_PRO],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.000", valAxisMinVal: 0.70, valAxisMaxVal: 0.85, valAxisMajorUnit: 0.05,
     showTitle: true, title: "Average review sentiment per listing (VADER, -1 to +1)", showLegend: false, ...AX, objectName: "sentiment chart",
   });
   const topics = ["Amenities", "Communication", "Cleanliness", "Location", "Value"];
   const shares = [48.2, 39.0, 33.8, 24.3, 11.7];
   chart(s, "bar", [{ name: "Share of negative reviews", labels: topics.slice().reverse(), values: shares.slice().reverse() }], {
-    x: 6.5, y: 1.6, w: 6.2, h: 4.3, barDir: "bar", barGapWidthPct: 45, chartColors: [SLATE, SLATE, SLATE, SLATE, CORAL],
+    x: 6.5, y: 1.6, w: 6.2, h: 4.0, barDir: "bar", barGapWidthPct: 45, chartColors: [SLATE, SLATE, SLATE, SLATE, CORAL],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\"%\"", valAxisMinVal: 0, valAxisMaxVal: 60, valAxisMajorUnit: 10,
     showTitle: true, title: "Topics in the 10,542 negative reviews (% mentioning)", showLegend: false, ...AX, objectName: "negative topics chart",
   });
-  takeaway(s, "Pros get twice the share of negative reviews (3.5% vs 1.7%); a well-kept unit is how independents compete", 6.05);
+  takeaway(s, "Pros: 3.5% of reviews negative vs 1.7% for single hosts. Top complaints are things any host can fix", 6.05);
+  caption(s, "Based on the 399,691 English reviews (of 835,772); each listing with 5+ reviews counts once. Sentiment axis starts at 0.70.", M, 5.65, 12.1, 0.3);
   s.addNotes("Presenter: Matthew (about 1 minute 15 seconds).\n\nFor Chapter 3, I looked at almost 400,000 Airbnb guest reviews in Broward County to see how customer experiences differed across host types.\nI used a sentiment analysis tool called VADER, which scores reviews from negative one to positive one based on the language used.\nLooking at the chart on the left, single-listing hosts had the highest average sentiment score at 0.819, followed by smaller hosts at 0.800 and professional hosts at 0.758. Professional hosts also had about twice the percentage of negative reviews compared to single-listing hosts, 3.5% versus 1.7%.\nOn the right, I looked at the most common topics mentioned in negative reviews. Amenities came up the most at 48%, followed by communication at 39% and cleanliness at about 34%.\nSome common complaints included broken air conditioning, dirty rooms, missing supplies, and unexpected parking fees.\nOverall, the results suggest that independent hosts can compete with larger operators by focusing on the guest experience, particularly cleanliness, maintenance, and communication.\n");
 }
 
@@ -223,20 +224,26 @@ if (DECK === "main") {
   const s = slideIn("CONTENT", "Chapters");
   head(s, "CHAPTER 4  |  PERFORMANCE DRIVERS", "Location, check-in, parking and price drive bookings");
   const iw = 7.6, ih = iw / 2.88;
-  s.addImage({ path: IMG("report/build/assets/ch24_2.png"), x: M, y: 1.65, w: iw, h: ih, altText: "Six leading permutation-importance signals for occupancy and revenue random forests", objectName: "importance chart" });
-  caption(s, "Permutation importance from random forests tested on hosts the model never saw (explains about 24% of occupancy). Host type adds little once the listing is known.", M, 1.75 + ih, iw, 0.55);
+  const occ = [["Distance to beach", 1.46], ["Self check-in", 1.45], ["Distance to stadium", 0.69], ["Distance to airport", 0.50], ["Host type", 0.45], ["Hot tub", 0.38]];
+  const rev = [["Self check-in", 0.273], ["City", 0.110], ["Distance to stadium", 0.105], ["Property type", 0.095], ["Room type", 0.083], ["Distance to beach", 0.059]];
+  const imp = (rows, x, title, fmt, name) => chart(s, "bar", [{ name: title, labels: rows.map((r) => r[0]).reverse(), values: rows.map((r) => r[1]).reverse() }], {
+    x, y: 1.55, w: 3.85, h: 3.35, barDir: "bar", barGapWidthPct: 40, chartColors: [TEAL], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: fmt,
+    valAxisMinVal: 0, valAxisMaxVal: rows[0][1] * 1.25, showTitle: true, title, showLegend: false, ...AX, objectName: name });
+  imp(occ, M, "Occupancy model", "0.00", "importance occupancy chart");
+  imp(rev, M + 3.95, "Revenue per bedroom model", "0.000", "importance revenue chart");
+  caption(s, "Bars: how much each model's error grows when that trait is scrambled (bigger = matters more). Tested on hosts the model never saw; it explains about a quarter of the differences in occupancy. Parking and workspace effects come from the regression.", M, 4.95, 7.8, 0.75);
   stat(s, 8.55, 1.6, 4.15, 1.3, "+4.2 pts", "occupancy with advertised free parking", TEAL, MIST, 28);
   stat(s, 8.55, 3.05, 4.15, 1.3, "+2.3 pts", "with a dedicated workspace", TEAL, MIST, 28);
   card(s, 8.55, 4.5, 4.15, 1.35, DEEP, "price stat");
-  s.addText([{ text: "-7.5 nights", options: { fontSize: 28, bold: true, color: SAND, fontFace: "Cambria", breakLine: true } }, { text: "a year when priced 20% above look-alike listings", options: { fontSize: 13, color: WHITE } }], { x: 8.75, y: 4.55, w: 3.8, h: 1.25, margin: 0, valign: "middle", isTextBox: true });
-  takeaway(s, "What an independent controls: easy check-in, parking, the right location, and a price near look-alikes", 6.05);
+  s.addText([{ text: "-7.5 nights", options: { fontSize: 28, bold: true, color: SAND, fontFace: "Cambria", breakLine: true } }, { text: "a year when priced 20% above similar listings", options: { fontSize: 13, color: WHITE } }], { x: 8.75, y: 4.55, w: 3.8, h: 1.25, margin: 0, valign: "middle", isTextBox: true });
+  takeaway(s, "What an independent controls: easy check-in, parking, the right location, and a price near similar listings", 6.05);
   s.addNotes("Presenter: Jason (about 1 minute 15 seconds).\n\nTo find what drives performance we used two indicators, estimated occupancy and revenue per bedroom, so different-size properties compare fairly. We compared several models with cross-validation, always testing on hosts the model never saw, and a random forest did best. Distance to the beach and self check-in lead for occupancy; self check-in, city and stadium distance lead for revenue. The model explains about a quarter of occupancy, so it is a benchmark, not a forecast. In the regression, free parking goes with about 4.2 more points of occupancy and a workspace with 2.3.\n\nOn price: a listing priced 20% above the median of look-alike listings books about 7.5 fewer nights a year, and gains almost nothing in ratings. We found no reliable price sweet spot. Source: report Chapter 4, Figures 2.2 and 2.3. Backup file: slides 7 and 8.");
 }
 
 // ================================================================== M7. Ch5 World Cup
 {
   const s = slideIn("CONTENT", "Chapters");
-  head(s, "CHAPTER 5  |  WORLD CUP STRESS TEST", "The World Cup brought early, local demand, and no payoff");
+  head(s, "CHAPTER 5  |  WORLD CUP STRESS TEST", "The World Cup gave nearby listings a small, early boost");
   const cats = ["Ordinary night", "Other tournament night", "Match night"];
   chart(s, "bar", [
     { name: "Within 10 mi of the stadium", labels: cats, values: [11.3, 15.1, 18.2] },
@@ -246,9 +253,9 @@ if (DECK === "main") {
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0\"%\"", valAxisMinVal: 0, valAxisMaxVal: 20, valAxisMajorUnit: 5,
     showTitle: true, title: "Share of June to September nights already taken on December 28, 2025", showLegend: true, legendPos: "b", ...AX, objectName: "world cup nights chart",
   });
-  stat(s, 8.15, 1.6, 4.55, 1.3, "3 weeks", "after the draw, near-stadium nights were booking up; no late rush followed", CORAL, MIST, 28);
+  stat(s, 8.15, 1.6, 4.55, 1.3, "+3.6 pts", "more tournament nights taken near the stadium, 3 weeks after the Dec 2025 draw", CORAL, MIST, 28);
   stat(s, 8.15, 3.05, 4.55, 1.3, "about 1%", "of reviews in the tournament window mention the World Cup", DEEP, MIST, 28);
-  stat(s, 8.15, 4.5, 4.55, 1.3, "+0.01", "extra gain for the 464 listings that marketed the World Cup: none", DEEP, MIST, 28);
+  stat(s, 8.15, 4.5, 4.55, 1.3, "+0.01", "log points (about 1%) in reviews for the 464 listings that marketed it; range includes zero", DEEP, MIST, 28);
   takeaway(s, "Do not buy or price a property around a one-off event; it adds a few good nights, not a year of income", 6.05);
   s.addNotes("Presenter: Tim (about 1 minute 15 seconds).\n\nHard Rock Stadium, just south of the county line, hosted seven World Cup matches. Big events are the most common reason people give for buying a short-term rental, so we used it as a stress test.\n\nUsing difference-in-differences, near versus far listings before and during the event, near-stadium listings already had about 3.6 more points of their tournament nights taken three weeks after the December draw, more on match nights. Placebo windows moved only 1 to 2 points, so it is real. But it was small: fans were about 1% of reviews, there was no late rush, and hosts who raised prices filled fewer nights. The 464 listings that put the World Cup in their title were already growing faster before; the change during the event was essentially zero. Source: report Chapter 5. Backup file: slides 9 and 10.");
 }
@@ -256,14 +263,14 @@ if (DECK === "main") {
 // ================================================================== M8. Ch6 worth it
 {
   const s = slideIn("CONTENT", "Chapters");
-  head(s, "CHAPTER 6  |  IS IT WORTH STARTING?", "Most listings lose money with a mortgage");
+  head(s, "CHAPTER 6  |  IS IT WORTH STARTING?", "Bought today with a mortgage, most listings lose money");
   chart(s, "bar", [{ name: "Short each month", labels: ["1BR condo ($245K)", "2BR condo ($405K)", "3BR house ($547K)"], values: [980, 2060, 1530] }], {
     x: M, y: 1.6, w: 6.6, h: 4.3, barDir: "col", barGapWidthPct: 55, chartColors: [CORAL, CORAL, CORAL],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "\"$\"#,##0", valAxisMinVal: 0, valAxisMaxVal: 2500, valAxisMajorUnit: 500, valAxisLabelFormatCode: "\"$\"#,##0",
     showTitle: true, title: "Monthly shortfall at median revenue, 6.86% rate, 20% down, before HOA", showLegend: false, ...AX, objectName: "shortfall chart",
   });
   stat(s, 7.55, 1.6, 2.5, 1.55, "22% to 25%", "of established listings cover costs", CORAL, MIST, 22);
-  stat(s, 10.2, 1.6, 2.5, 1.55, "1 in 4", "brand-new listings earning 9 months later", CORAL, MIST, 22);
+  stat(s, 10.2, 1.6, 2.5, 1.55, "1 in 4", "listings new in Dec 2025 were earning 9 months later", CORAL, MIST, 22);
   card(s, 7.55, 3.3, 5.15, 2.55, MIST, "lease note");
   s.addText([
     { text: "Versus a plain 12-month lease", options: { bold: true, color: DEEP, breakLine: true } },
@@ -278,8 +285,8 @@ if (DECK === "main") {
 {
   const s = slideIn("DARK", "Answers and close");
   s.addText("OUR ANSWERS", { placeholder: "kicker" });
-  s.addText("Scale doesn't win; the stay and the math do", { placeholder: "title" });
-  const a = [["Who wins?", "Neither side, on bookings.", "Once similar listings are compared, singles and pros book the same. Pros look worse because they crowd into beachfront towers."], ["How can an independent compete?", "On the stay itself.", "Warmer reviews, half the complaints. Keep the unit in repair, make check-in and parking easy, price near look-alikes, stay off the crowded beachfront."], ["Is it still worth getting in?", "Rarely, with a mortgage.", "Only 22% to 25% of listings cover costs; newcomers do worse. A condo lease does as well; only a top-quarter house works."]];
+  s.addText("Good stays beat size; buying rarely pays", { placeholder: "title" });
+  const a = [["Who wins?", "Neither side, on bookings.", "Once similar listings are compared, singles and pros book the same. Pros look worse because they crowd into beachfront towers."], ["How can an independent compete?", "On the stay itself.", "Warmer reviews, half the complaints. Keep the unit in repair, make check-in and parking easy, price near similar listings, stay off the crowded beachfront."], ["Is it still worth getting in?", "Rarely, with a mortgage.", "Only 22% to 25% of listings cover costs; newcomers do worse. A 12-month lease on a condo does as well; only a top-quarter house works."]];
   a.forEach(([q, ans, why], i) => {
     const x = M + i * 4.1;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.45, w: 3.85, h: 4.2, fill: { color: "124B5A" }, line: { color: "124B5A" }, rectRadius: 0.08, objectName: "answer " + i });
@@ -300,7 +307,7 @@ if (DECK === "main") {
     s.addText(title, { x: x + 0.8, y: 1.75, w: 4.9, h: 0.55, fontSize: 19, bold: true, color: DEEP, margin: 0, valign: "middle", isTextBox: true });
     s.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1 } })), { x: x + 0.3, y: 2.5, w: 5.35, h: 3.3, fontSize: 15.5, color: INK, margin: 0, valign: "top", paraSpaceAfter: 9, isTextBox: true });
   };
-  col(M, "Already own a property", TEAL, ["Benchmark against look-alike listings, not the whole market", "Price close to those peers", "Offer self check-in, parking and a workspace", "Fix the unit before guests write about it", "Plan for the September slump"], "own column");
+  col(M, "Already own a property", TEAL, ["Benchmark against similar listings, not the whole market", "Price close to those peers", "Offer self check-in, parking and a workspace", "Fix the unit before guests write about it", "Plan for the September slump"], "own column");
   col(6.8, "Thinking of buying", CORAL, ["Do not buy a condo to run as an Airbnb with a mortgage in 2026", "A house can work only at top-quarter performance or with far more than 20% down", "Compare against a 12-month lease first", "Budget for HOA fees and a hurricane deductible", "Do not buy for a one-off event"], "buy column");
   takeaway(s, "Live demo: timagonch.github.io/DSBA_6211  (break-even calculator on the Story page)", 6.05);
   s.addNotes("Presenter: Tim (about 1 minute), then the dashboard demo.\n\nFor an independent who already owns a property: benchmark against look-alike listings, price close to them, make check-in and parking easy, fix the unit before guests complain, and plan for September.\n\nFor someone thinking of buying: our advice is not to buy a Broward condo to run as an Airbnb with a mortgage in 2026. A house can work, but only for someone who can run a top-quarter listing or put far more than 20% down. Compare with a plain lease first, budget for HOA fees and a hurricane deductible, and do not buy for an event.\n\nDemo (about 1 minute): open the dashboard, filter the map to a city, click a hexagon to show what is inside it, then open the Story page and change the down payment in the break-even calculator. Source: report Recommendation; dashboard.");
