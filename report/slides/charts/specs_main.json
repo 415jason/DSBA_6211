@@ -1,0 +1,412 @@
+[
+ {
+  "key": "main_season_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Seasonal index",
+    "labels": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ],
+    "values": [
+     99.7,
+     100.1,
+     130.6,
+     112.8,
+     103.6,
+     90.2,
+     100,
+     86.5,
+     73.6,
+     92.7,
+     97.5,
+     112.7
+    ]
+   }
+  ],
+  "o": {
+   "x": 0.6,
+   "y": 1.55,
+   "w": 6.9,
+   "h": 4.35,
+   "barDir": "col",
+   "barGapWidthPct": 45,
+   "chartColors": [
+    "127C8A",
+    "127C8A",
+    "E4572E",
+    "127C8A",
+    "127C8A",
+    "127C8A",
+    "127C8A",
+    "127C8A",
+    "E4572E",
+    "127C8A",
+    "127C8A",
+    "127C8A"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "0",
+   "valAxisMinVal": 0,
+   "valAxisMaxVal": 140,
+   "valAxisMajorUnit": 20,
+   "showTitle": true,
+   "title": "Seasonal index of guest reviews, 2023 to 2025 (100 = average month)",
+   "showLegend": false,
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "season chart"
+  }
+ },
+ {
+  "key": "main_occupancy_gap_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Raw difference",
+    "labels": [
+     "Single hosts",
+     "Small hosts (2 to 9)"
+    ],
+    "values": [
+     4.16,
+     6.42
+    ]
+   },
+   {
+    "name": "Comparing similar listings",
+    "labels": [
+     "Single hosts",
+     "Small hosts (2 to 9)"
+    ],
+    "values": [
+     0.05,
+     2.07
+    ]
+   }
+  ],
+  "o": {
+   "x": 0.6,
+   "y": 1.6,
+   "w": 7.2,
+   "h": 4.25,
+   "barDir": "col",
+   "barGapWidthPct": 60,
+   "chartColors": [
+    "B9D9DD",
+    "127C8A"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "+0.00",
+   "valAxisMinVal": 0,
+   "valAxisMaxVal": 8,
+   "valAxisMajorUnit": 2,
+   "showTitle": true,
+   "title": "Occupancy advantage over pros, percentage points of the year",
+   "showLegend": true,
+   "legendPos": "b",
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "occupancy gap chart"
+  }
+ },
+ {
+  "key": "main_sentiment_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Average sentiment",
+    "labels": [
+     "Single",
+     "Small (2 to 9)",
+     "Pro (10+)"
+    ],
+    "values": [
+     0.819,
+     0.8,
+     0.758
+    ]
+   }
+  ],
+  "o": {
+   "x": 0.6,
+   "y": 1.6,
+   "w": 5.6,
+   "h": 4.3,
+   "barDir": "col",
+   "barGapWidthPct": 55,
+   "chartColors": [
+    "127C8A",
+    "7FB8C0",
+    "E4572E"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "0.000",
+   "valAxisMinVal": 0.7,
+   "valAxisMaxVal": 0.85,
+   "valAxisMajorUnit": 0.05,
+   "showTitle": true,
+   "title": "Average review sentiment per listing (VADER, -1 to +1)",
+   "showLegend": false,
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "sentiment chart"
+  }
+ },
+ {
+  "key": "main_negative_topics_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Share of negative reviews",
+    "labels": [
+     "Value",
+     "Location",
+     "Cleanliness",
+     "Communication",
+     "Amenities"
+    ],
+    "values": [
+     11.7,
+     24.3,
+     33.8,
+     39,
+     48.2
+    ]
+   }
+  ],
+  "o": {
+   "x": 6.5,
+   "y": 1.6,
+   "w": 6.2,
+   "h": 4.3,
+   "barDir": "bar",
+   "barGapWidthPct": 45,
+   "chartColors": [
+    "5D7480",
+    "5D7480",
+    "5D7480",
+    "5D7480",
+    "E4572E"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "0\"%\"",
+   "valAxisMinVal": 0,
+   "valAxisMaxVal": 60,
+   "valAxisMajorUnit": 10,
+   "showTitle": true,
+   "title": "Topics in the 10,542 negative reviews (% mentioning)",
+   "showLegend": false,
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "negative topics chart"
+  }
+ },
+ {
+  "key": "main_world_cup_nights_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Within 10 mi of the stadium",
+    "labels": [
+     "Ordinary night",
+     "Other tournament night",
+     "Match night"
+    ],
+    "values": [
+     11.3,
+     15.1,
+     18.2
+    ]
+   },
+   {
+    "name": "20+ mi away",
+    "labels": [
+     "Ordinary night",
+     "Other tournament night",
+     "Match night"
+    ],
+    "values": [
+     10.9,
+     11.2,
+     11.4
+    ]
+   }
+  ],
+  "o": {
+   "x": 0.6,
+   "y": 1.6,
+   "w": 7.2,
+   "h": 4.3,
+   "barDir": "col",
+   "barGapWidthPct": 55,
+   "chartColors": [
+    "E4572E",
+    "B9D9DD"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "0.0\"%\"",
+   "valAxisMinVal": 0,
+   "valAxisMaxVal": 20,
+   "valAxisMajorUnit": 5,
+   "showTitle": true,
+   "title": "Share of June to September nights already taken on December 28, 2025",
+   "showLegend": true,
+   "legendPos": "b",
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "world cup nights chart"
+  }
+ },
+ {
+  "key": "main_shortfall_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Short each month",
+    "labels": [
+     "1BR condo ($245K)",
+     "2BR condo ($405K)",
+     "3BR house ($547K)"
+    ],
+    "values": [
+     980,
+     2060,
+     1530
+    ]
+   }
+  ],
+  "o": {
+   "x": 0.6,
+   "y": 1.6,
+   "w": 6.6,
+   "h": 4.3,
+   "barDir": "col",
+   "barGapWidthPct": 55,
+   "chartColors": [
+    "E4572E",
+    "E4572E",
+    "E4572E"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "\"$\"#,##0",
+   "valAxisMinVal": 0,
+   "valAxisMaxVal": 2500,
+   "valAxisMajorUnit": 500,
+   "valAxisLabelFormatCode": "\"$\"#,##0",
+   "showTitle": true,
+   "title": "Monthly shortfall at median revenue, 6.86% rate, 20% down, before HOA",
+   "showLegend": false,
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "shortfall chart"
+  }
+ }
+]

@@ -86,6 +86,15 @@ const AX = { catAxisLabelColor: INK, valAxisLabelColor: SLATE, catAxisLabelFontS
   catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt", legendFontFace: "+mn-lt", titleFontFace: "+mn-lt",
   valGridLine: { color: "DCE6E8", size: 0.75 }, catGridLine: { style: "none" }, dataLabelFontSize: 12, dataLabelColor: INK,
   titleColor: INK, titleFontSize: 14, legendFontSize: 12, legendColor: INK, catAxisLineShow: true, valAxisLineShow: false };
+const CHART_DIR = path.join(__dirname, "charts");
+const SPECS = [];
+// Charts are drawn as images by render_charts.py: Google Slides drops the labels of native PowerPoint charts
+function chart(s, type, data, o) {
+  const key = (DECK + "_" + o.objectName).replace(/[^A-Za-z0-9]+/g, "_");
+  SPECS.push({ key, type, data, o: { ...o, valGridLine: undefined, catGridLine: undefined } });
+  if (process.env.SPECS_ONLY) return;
+  s.addImage({ path: path.join(CHART_DIR, key + ".png"), x: o.x, y: o.y, w: o.w, h: o.h, altText: o.title || o.objectName, objectName: o.objectName });
+}
 const sections = {};
 let BACKUP = false;
 function slideIn(master, section) {
@@ -150,7 +159,7 @@ if (DECK === "main") {
   head(s, "CHAPTER 1  |  MARKET OVERVIEW", "A seasonal market, most crowded at the beach");
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const idx = [99.7, 100.1, 130.6, 112.8, 103.6, 90.2, 100.0, 86.5, 73.6, 92.7, 97.5, 112.7];
-  s.addChart(pres.charts.BAR, [{ name: "Seasonal index", labels: months, values: idx }], {
+  chart(s, "bar", [{ name: "Seasonal index", labels: months, values: idx }], {
     x: M, y: 1.55, w: 6.9, h: 4.35, barDir: "col", barGapWidthPct: 45,
     chartColors: idx.map((v, i) => (i === 2 || i === 8 ? CORAL : TEAL)),
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0", valAxisMinVal: 0, valAxisMaxVal: 140, valAxisMajorUnit: 20,
@@ -173,7 +182,7 @@ if (DECK === "main") {
 {
   const s = slideIn("CONTENT", "Chapters");
   head(s, "CHAPTER 2  |  HOST COMPETITION", "Independents' booking edge vanishes for similar listings");
-  s.addChart(pres.charts.BAR, [
+  chart(s, "bar", [
     { name: "Raw difference", labels: ["Single hosts", "Small hosts (2 to 9)"], values: [4.16, 6.42] },
     { name: "Comparing similar listings", labels: ["Single hosts", "Small hosts (2 to 9)"], values: [0.05, 2.07] },
   ], {
@@ -193,20 +202,20 @@ if (DECK === "main") {
   const s = slideIn("CONTENT", "Chapters");
   head(s, "CHAPTER 3  |  WHAT GUESTS SAY", "Guests favor independents and complain about the unit");
   const tiers = ["Single", "Small (2 to 9)", "Pro (10+)"];
-  s.addChart(pres.charts.BAR, [{ name: "Average sentiment", labels: tiers, values: [0.819, 0.800, 0.758] }], {
+  chart(s, "bar", [{ name: "Average sentiment", labels: tiers, values: [0.819, 0.800, 0.758] }], {
     x: M, y: 1.6, w: 5.6, h: 4.3, barDir: "col", barGapWidthPct: 55, chartColors: [C_SINGLE, C_SMALL, C_PRO],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.000", valAxisMinVal: 0.70, valAxisMaxVal: 0.85, valAxisMajorUnit: 0.05,
     showTitle: true, title: "Average review sentiment per listing (VADER, -1 to +1)", showLegend: false, ...AX, objectName: "sentiment chart",
   });
   const topics = ["Amenities", "Communication", "Cleanliness", "Location", "Value"];
   const shares = [48.2, 39.0, 33.8, 24.3, 11.7];
-  s.addChart(pres.charts.BAR, [{ name: "Share of negative reviews", labels: topics.slice().reverse(), values: shares.slice().reverse() }], {
+  chart(s, "bar", [{ name: "Share of negative reviews", labels: topics.slice().reverse(), values: shares.slice().reverse() }], {
     x: 6.5, y: 1.6, w: 6.2, h: 4.3, barDir: "bar", barGapWidthPct: 45, chartColors: [SLATE, SLATE, SLATE, SLATE, CORAL],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\"%\"", valAxisMinVal: 0, valAxisMaxVal: 60, valAxisMajorUnit: 10,
     showTitle: true, title: "Topics in the 10,542 negative reviews (% mentioning)", showLegend: false, ...AX, objectName: "negative topics chart",
   });
   takeaway(s, "Pros get twice the share of negative reviews (3.5% vs 1.7%); a well-kept unit is how independents compete", 6.05);
-  s.addNotes("Presenter: Matthew (about 1 minute 15 seconds).\n\nWe scored almost 400,000 English reviews with VADER, a rule-based sentiment tool that rates text from minus 1 to plus 1. About 96% of reviews are positive, so the differences are at the margin, but they are consistent. Weighting each listing equally, single-listing hosts average 0.819, small hosts 0.800 and pros 0.758, and pros get about twice the share of negative reviews, 3.5% against 1.7%. The ranking holds in every month we plotted.\n\nIn the negative reviews, amenities lead at 48%, then communication and cleanliness. Reading a sample, the complaints are concrete: broken air conditioning, dirty rooms, missing supplies, surprise parking fees. These are things an independent host controls. Source: report Chapter 3, Figures 3.1 and 3.2. Backup file: slides 5 and 6.");
+  s.addNotes("Presenter: Matthew (about 1 minute 15 seconds).\n\nFor Chapter 3, I looked at almost 400,000 Airbnb guest reviews in Broward County to see how customer experiences differed across host types.\nI used a sentiment analysis tool called VADER, which scores reviews from negative one to positive one based on the language used.\nLooking at the chart on the left, single-listing hosts had the highest average sentiment score at 0.819, followed by smaller hosts at 0.800 and professional hosts at 0.758. Professional hosts also had about twice the percentage of negative reviews compared to single-listing hosts, 3.5% versus 1.7%.\nOn the right, I looked at the most common topics mentioned in negative reviews. Amenities came up the most at 48%, followed by communication at 39% and cleanliness at about 34%.\nSome common complaints included broken air conditioning, dirty rooms, missing supplies, and unexpected parking fees.\nOverall, the results suggest that independent hosts can compete with larger operators by focusing on the guest experience, particularly cleanliness, maintenance, and communication.\n");
 }
 
 // ================================================================== M6. Ch4 drivers and price
@@ -229,7 +238,7 @@ if (DECK === "main") {
   const s = slideIn("CONTENT", "Chapters");
   head(s, "CHAPTER 5  |  WORLD CUP STRESS TEST", "The World Cup brought early, local demand, and no payoff");
   const cats = ["Ordinary night", "Other tournament night", "Match night"];
-  s.addChart(pres.charts.BAR, [
+  chart(s, "bar", [
     { name: "Within 10 mi of the stadium", labels: cats, values: [11.3, 15.1, 18.2] },
     { name: "20+ mi away", labels: cats, values: [10.9, 11.2, 11.4] },
   ], {
@@ -247,8 +256,8 @@ if (DECK === "main") {
 // ================================================================== M8. Ch6 worth it
 {
   const s = slideIn("CONTENT", "Chapters");
-  head(s, "CHAPTER 6  |  IS IT WORTH STARTING?", "Most listings lose money with a mortgage; newcomers do worse");
-  s.addChart(pres.charts.BAR, [{ name: "Short each month", labels: ["1BR condo ($245K)", "2BR condo ($405K)", "3BR house ($547K)"], values: [980, 2060, 1530] }], {
+  head(s, "CHAPTER 6  |  IS IT WORTH STARTING?", "Most listings lose money with a mortgage");
+  chart(s, "bar", [{ name: "Short each month", labels: ["1BR condo ($245K)", "2BR condo ($405K)", "3BR house ($547K)"], values: [980, 2060, 1530] }], {
     x: M, y: 1.6, w: 6.6, h: 4.3, barDir: "col", barGapWidthPct: 55, chartColors: [CORAL, CORAL, CORAL],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "\"$\"#,##0", valAxisMinVal: 0, valAxisMaxVal: 2500, valAxisMajorUnit: 500, valAxisLabelFormatCode: "\"$\"#,##0",
     showTitle: true, title: "Monthly shortfall at median revenue, 6.86% rate, 20% down, before HOA", showLegend: false, ...AX, objectName: "shortfall chart",
@@ -262,7 +271,7 @@ if (DECK === "main") {
     { text: "3BR house run in the top quarter: the one case that covers its costs", options: { bullet: true } },
   ], { x: 7.75, y: 3.4, w: 4.8, h: 2.35, fontSize: 14.5, color: INK, margin: 0, valign: "middle", paraSpaceAfter: 8, isTextBox: true });
   takeaway(s, "Break-even takes 129 to 153 nights a year; the median established listing books 36 to 96", 6.05);
-  s.addNotes("Presenter: Chris (about 1 minute 15 seconds).\n\nChapter 6 asks the newcomer's question: if I buy a place today and list it, does it pay? We built a break-even model for a 1BR condo, a 2BR condo and a 3BR house, each priced in its own ZIP. At the September rate of 6.86% with 20% down, the median established listing falls short every month even before HOA fees: about $980, $2,060 and $1,530. Only 22% to 25% of established listings cover their costs.\n\nAnd those are survivors. Of listings that had no reviews in December, only about one in four was earning nine months later. Compared with renting on a 12-month lease, a condo does no better even at top-quarter Airbnb performance; a top-quarter house is the one case that works. Source: report Chapter 6. Backup file: slides 11 and 12.");
+  s.addNotes("Presenter: Chris (about 1 minute 15 seconds).\n\nSo the last question is the one a newcomer would ask: if I buy a place today and put it on Airbnb, will it pay for itself? We looked at three typical starter properties: a one-bedroom condo, a two-bedroom condo, and a three-bedroom house, each priced for its own ZIP code. With today's 6.86% mortgage rate and 20% down, a typical established listing still comes up short every single month. That's about $980 for the one-bedroom, $2,060 for the two-bedroom, and $1,530 for the house, and that's before you even pay HOA fees. Only about a quarter of established listings actually cover their costs.\n\nAnd that's the good news, because those are the ones that survived. If we look at brand-new listings from last December, only about one in four was earning anything nine months later. We also asked whether you'd be better off just renting it out on a regular one-year lease. For a condo, even a top-performing Airbnb doesn't beat that. The one case that works is a house run as a top-quarter listing.\n\nSource: report Chapter 6. Backup file: slides 11 and 12.");
 }
 
 // ================================================================== 15. Answers
@@ -376,7 +385,7 @@ if (DECK === "backup") {
   head(s, "CHAPTER 1  |  MARKET OVERVIEW", "Demand peaks in March and bottoms in September");
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const idx = [99.7, 100.1, 130.6, 112.8, 103.6, 90.2, 100.0, 86.5, 73.6, 92.7, 97.5, 112.7];
-  s.addChart(pres.charts.BAR, [{ name: "Seasonal index", labels: months, values: idx }], {
+  chart(s, "bar", [{ name: "Seasonal index", labels: months, values: idx }], {
     x: M, y: 1.55, w: 7.0, h: 4.3, barDir: "col", barGapWidthPct: 45,
     chartColors: idx.map((v, i) => (i === 2 || i === 8 ? CORAL : TEAL)),
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0", valAxisMinVal: 0, valAxisMaxVal: 140, valAxisMajorUnit: 20,
@@ -399,12 +408,12 @@ if (DECK === "backup") {
   const s = slideIn("CONTENT", "Chapter 3: What guests say");
   head(s, "CHAPTER 3  |  WHAT GUESTS SAY", "Guests write warmer reviews for independent hosts");
   const tiers = ["Single", "Small (2 to 9)", "Pro (10+)"];
-  s.addChart(pres.charts.BAR, [{ name: "Average sentiment", labels: tiers, values: [0.819, 0.800, 0.758] }], {
+  chart(s, "bar", [{ name: "Average sentiment", labels: tiers, values: [0.819, 0.800, 0.758] }], {
     x: M, y: 1.6, w: 5.9, h: 4.2, barDir: "col", barGapWidthPct: 55, chartColors: [C_SINGLE, C_SMALL, C_PRO],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.000", valAxisMinVal: 0.70, valAxisMaxVal: 0.85, valAxisMajorUnit: 0.05,
     showTitle: true, title: "Average review sentiment per listing (VADER, -1 to +1)", showLegend: false, ...AX, objectName: "sentiment chart",
   });
-  s.addChart(pres.charts.BAR, [{ name: "Negative share", labels: tiers, values: [1.68, 2.22, 3.50] }], {
+  chart(s, "bar", [{ name: "Negative share", labels: tiers, values: [1.68, 2.22, 3.50] }], {
     x: 6.8, y: 1.6, w: 5.9, h: 4.2, barDir: "col", barGapWidthPct: 55, chartColors: [C_SINGLE, C_SMALL, C_PRO],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0\"%\"", valAxisMinVal: 0, valAxisMaxVal: 4, valAxisMajorUnit: 1,
     showTitle: true, title: "Share of reviews classified as negative (%)", showLegend: false, ...AX, objectName: "negative share chart",
@@ -420,7 +429,7 @@ if (DECK === "backup") {
   head(s, "CHAPTER 3  |  WHAT GUESTS SAY", "Complaints are mostly about the unit, not the host");
   const topics = ["Amenities", "Communication", "Cleanliness", "Location", "Value"];
   const shares = [48.2, 39.0, 33.8, 24.3, 11.7];
-  s.addChart(pres.charts.BAR, [{ name: "Share of negative reviews", labels: topics.slice().reverse(), values: shares.slice().reverse() }], {
+  chart(s, "bar", [{ name: "Share of negative reviews", labels: topics.slice().reverse(), values: shares.slice().reverse() }], {
     x: M, y: 1.6, w: 7.2, h: 4.35, barDir: "bar", barGapWidthPct: 45, chartColors: [SLATE, SLATE, SLATE, SLATE, CORAL],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\"%\"", valAxisMinVal: 0, valAxisMaxVal: 60, valAxisMajorUnit: 10,
     showTitle: true, title: "Topics mentioned in the 10,542 negative reviews", showLegend: false, ...AX, objectName: "negative topics chart",
@@ -477,7 +486,7 @@ if (DECK === "backup") {
   const s = slideIn("CONTENT", "Chapter 5: World Cup");
   head(s, "CHAPTER 5  |  WORLD CUP STRESS TEST", "World Cup demand was real, but small, early and local");
   const cats = ["Ordinary night", "Other tournament night", "Match night"];
-  s.addChart(pres.charts.BAR, [
+  chart(s, "bar", [
     { name: "Within 10 mi of the stadium", labels: cats, values: [11.3, 15.1, 18.2] },
     { name: "20+ mi away", labels: cats, values: [10.9, 11.2, 11.4] },
   ], {
@@ -513,7 +522,7 @@ if (DECK === "backup") {
 {
   const s = slideIn("CONTENT", "Chapter 6: Is it worth starting?");
   head(s, "CHAPTER 6  |  IS IT WORTH STARTING?", "With a mortgage, the typical listing loses money monthly");
-  s.addChart(pres.charts.BAR, [{ name: "Short each month", labels: ["1BR condo ($245K)", "2BR condo ($405K)", "3BR house ($547K)"], values: [980, 2060, 1530] }], {
+  chart(s, "bar", [{ name: "Short each month", labels: ["1BR condo ($245K)", "2BR condo ($405K)", "3BR house ($547K)"], values: [980, 2060, 1530] }], {
     x: M, y: 1.6, w: 7.2, h: 4.3, barDir: "col", barGapWidthPct: 55, chartColors: [CORAL, CORAL, CORAL],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "\"$\"#,##0", valAxisMinVal: 0, valAxisMaxVal: 2500, valAxisMajorUnit: 500, valAxisLabelFormatCode: "\"$\"#,##0",
     showTitle: true, title: "Monthly shortfall at the median established listing's revenue, before HOA fees", showLegend: false, ...AX, objectName: "shortfall chart",
@@ -530,7 +539,7 @@ if (DECK === "backup") {
   const s = slideIn("CONTENT", "Chapter 6: Is it worth starting?");
   head(s, "CHAPTER 6  |  IS IT WORTH STARTING?", "New listings face worse odds; a lease often does as well");
   const g = ["Established (1+ year)", "First year", "No reviews yet"];
-  s.addChart(pres.charts.BAR, [
+  chart(s, "bar", [
     { name: "Earning", labels: g, values: [64.4, 59.5, 23.8] },
     { name: "Still no bookings", labels: g, values: [15.2, 6.3, 41.4] },
     { name: "Gone", labels: g, values: [20.4, 34.2, 34.8] },
@@ -552,6 +561,9 @@ if (DECK === "backup") {
 } // end backup deck
 
 (async () => {
+  require("fs").mkdirSync(CHART_DIR, { recursive: true });
+  require("fs").writeFileSync(path.join(CHART_DIR, "specs_" + DECK + ".json"), JSON.stringify(SPECS, null, 1));
+  if (process.env.SPECS_ONLY) { console.log("wrote chart specs", SPECS.length); return; }
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log("wrote", OUT);
