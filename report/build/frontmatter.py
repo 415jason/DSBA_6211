@@ -16,7 +16,7 @@ TITLE_PAGE = [
             "",
             "Harper Clark, Tim Goncharov, Jason Labrecque, Matthew Sweeney, Chris Weihrauch",
             "",
-            "Draft of November 22, 2026",
+            "December 7, 2026",
         ],
     }),
 ]
@@ -52,7 +52,7 @@ SUMMARY = [
     ("p", "We combined four Inside Airbnb scrapes of Broward County (December 2025, March, June and September 2026), covering 61,543 listing snapshots, 835,772 guest reviews and the nightly calendars, with five outside sources: Zillow home values and rents by ZIP code, Florida Department of Revenue property sales, the Freddie Mac 30-year mortgage rate, HUD fair market rents, and Census ZIP code boundaries. One shared data build cleans and joins everything, so every chapter starts from the same listings and definitions. The chapters then use descriptive statistics, regression with controls, classification and prediction models compared by cross-validation, sentiment and keyword analysis of review text, difference-in-differences, and a break-even cost model. An interactive dashboard presents the main results by month, city and listing type."),
     ("h2", "What we found"),
     ("p", "**1. Who wins? Neither side, on bookings.** At first glance independents look stronger: single-listing hosts fill 4.2 more percentage points of the year than pros (Chapter 2). That gap comes from what and where they rent. Pros concentrate in beachfront condominium towers, where supply is densest and estimated bookings are weakest, while independents run more houses inland (Chapter 1). Comparing similar listings, with the same city, size, distance to the beach and amenities, the single-host advantage falls to 0.05 points, with a 95% interval from -1.8 to +1.9. Small hosts with two to nine listings keep a modest lead of about 2 points. Scale alone does not win the market."),
-    ("p", "**2. How can an independent compete? On the stay itself.** Guests write warmer reviews for single hosts than for pros (average sentiment 0.82 vs 0.76 per listing) and complain about half as often (1.7% vs 3.5% of reviews read as negative), in every one of the nine largest cities (Chapter 3). Complaints focus on the unit (amenities, cleanliness, maintenance) more than on the host. Among listing traits, self check-in and free parking are associated with more booked nights, and pricing 20% above comparable listings is associated with about 7.5 fewer nights a year (Chapter 4). Location matters as much as management: listings one to three miles inland book a median of 90 nights, against about 50 for beachfront units (Chapter 1)."),
+    ("p", "**2. How can an independent compete? On the stay itself.** Guests write more positive reviews for single-listing hosts than for professional operators (average sentiment 0.82 vs. 0.76 per listing). Reviews from single-listing hosts are also less likely to be classified as negative (1.7% vs. 3.5%) (Chapter 3). Complaints focus on the unit (amenities, cleanliness, maintenance) more than on the host. Among listing traits, self check-in and free parking are associated with more booked nights, and pricing 20% above comparable listings is associated with about 7.5 fewer nights a year (Chapter 4). Location matters as much as management: listings one to three miles inland book a median of 90 nights, against about 50 for beachfront units (Chapter 1)."),
     ("p", "**3. Is it still worth getting in? Rarely, with a mortgage.** At the September 2026 rate of 6.86% with 20% down, the median established condo or house falls short every month even before HOA fees, cleaning and repairs: by about $980 for a 1BR condo, $2,060 for a 2BR condo and $1,530 for a 3BR house. Only 22% to 25% of established listings cover these costs. For a condo, even a top-quarter Airbnb does no better than renting the unit on a plain 12-month lease; a 3BR house run in the top quarter is the one case that covers its costs. Newcomers face worse odds than these survivors: of the listings that had no reviews in December 2025, only about one in four was earning nine months later (Chapter 6). Nor does a big event change the math. The 2026 World Cup brought real but small demand, booked early and close to the stadium, with no late rush and no measurable payoff for hosts who marketed it (Chapter 5)."),
     ("h2", "Recommendation"),
     ("p", "For an independent host who already owns a property, the evidence says they can compete with the pros: price close to look-alike listings, make check-in and parking easy, keep the unit in good repair, and stay away from the most crowded beachfront condo segment. For a newcomer thinking of buying, our advice is not to buy a Broward condo to run as an Airbnb with a mortgage in 2026. A house can work, but only for someone who can credibly run a top-quarter listing or put far more than 20% down, and who budgets for the September slump and a hurricane deductible."),
@@ -125,7 +125,7 @@ DATA_METHODS = [
     ("numbers", [
         f"**Get the code:** clone the project repository ({REPO}). It holds the data build, the six chapter notebooks, the dashboard and this report's build scripts.",
         "**Set up Python:** install uv and run uv sync in the repository. This creates an environment with the exact package versions we used (Python 3.13, pandas 3.0, scikit-learn 1.9, statsmodels, imbalanced-learn, vaderSentiment and geopandas).",
-        "**Get the data:** download the seven processed files (the supplementary datasets submitted with this report, also in the team's shared folder) into data/processed/. To rebuild them from scratch instead, download the raw Inside Airbnb and outside files listed in Table B into data/raw/ and data/external/ and run notebooks/01_build_dataset.ipynb.",
+        "**Get the data:** unzip Processed_Data_for_Replication.zip, submitted with this report, and copy its seven files into data/processed/. To rebuild them from scratch instead, download the raw Inside Airbnb and outside files listed in Table B into data/raw/ and data/external/ and run notebooks/01_build_dataset.ipynb.",
         "**Run the chapter notebooks** in notebooks/: 02 (Chapter 1), 04 (Chapters 2 and 4), 03 (Chapter 3), 05 (Chapter 5) and 06 (Chapter 6). Each prints every number its chapter quotes and saves its figures under notebooks/figures/. On November 17 we reran all of them from scratch and compared every output with the authors' versions; they reproduce exactly, except the random forest and look-alike pricing in Chapters 2 and 4, which move in the second decimal with newer library versions.",
         "**Rebuild the dashboard (optional):** run python dashboard/scripts/build_data.py, then npm run build in dashboard/.",
     ]),
@@ -152,8 +152,7 @@ ADDITIONAL_DATA = [
 
 AI_STATEMENT = [
     ("h1", "Use of generative AI"),
-    ("p", "*The authors acknowledge the use of Claude (Anthropic) in the preparation of this report. Claude was used in the following ways: writing and reviewing Python code for the data build and analysis, rerunning and cross-checking every chapter's results, building the interactive dashboard, drafting and editing text, and assembling and formatting this report.*"),
-    ("p", "*[Team: before submission, each member adds any other generative AI tool they used and how, in the same format.]*"),
+    ("p", "*The authors acknowledge the use of Claude (Anthropic) and ChatGPT (OpenAI) in the preparation of this report. Claude and ChatGPT were used in the following ways: writing and reviewing Python code for the data build and analysis, rerunning and cross-checking every chapter's results, building the interactive dashboard, drafting and editing text, and assembling and formatting this report.*"),
 ]
 
 APPENDIX = [
@@ -166,7 +165,7 @@ APPENDIX = [
         ["Chapter notebooks", "notebooks/02_market_overview.ipynb (Ch 1), 04_performance_drivers.ipynb (Ch 2 and 4), 03_reviews_text.ipynb (Ch 3), 05_world_cup.ipynb (Ch 5), 06_newcomer_feasibility.ipynb (Ch 6)"],
         ["Figures and output tables", "notebooks/figures/ and notebooks/chapter_outputs/"],
         ["Review notes (what was checked and changed on November 17)", "report/README.md"],
-        ["Supplementary datasets", "The seven processed files in data/processed/, submitted with this report"],
+        ["Supplementary datasets (submitted with this report)", "Supplementary_Outside_Data.zip: Broward extracts of every outside source in Table B, with a README of sources and filters. Processed_Data_for_Replication.zip: the seven processed files"],
     ], "Table E. Where to find each part of the project", None, [2.4, 4.1]),
     ("p", "The dashboard has eight pages: an overview with filters for city, bedrooms, property type, host type, distance to the beach and price; a demand map by month with a click-to-inspect breakdown of each area; supply and the pros' share; seasons and neighborhoods; what guests say; what drives performance; our story with a break-even calculator that uses Chapter 6's cost rules; and notes on the data."),
 ]

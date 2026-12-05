@@ -110,11 +110,19 @@ def _shade(cell, hex_fill):
 def _borders(table):
     tblpr = table._tbl.tblPr
     b = OxmlElement("w:tblBorders")
-    for edge in ("top", "bottom", "insideH"):
-        e = OxmlElement(f"w:{edge}"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:color"), "A6B1BC"); b.append(e)
-    for edge in ("left", "right", "insideV"):
-        e = OxmlElement(f"w:{edge}"); e.set(qn("w:val"), "nil"); b.append(e)
-    tblpr.append(b)
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):  # schema order
+        e = OxmlElement(f"w:{edge}")
+        if edge in ("top", "bottom", "insideH"):
+            e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:color"), "A6B1BC")
+        else:
+            e.set(qn("w:val"), "nil")
+        b.append(e)
+    # tblBorders must come before shd, tblLayout, tblCellMar, tblLook and tblCaption
+    after = [c for c in tblpr if c.tag in {qn(t) for t in ("w:shd", "w:tblLayout", "w:tblCellMar", "w:tblLook", "w:tblCaption", "w:tblDescription")}]
+    if after:
+        after[0].addprevious(b)
+    else:
+        tblpr.append(b)
 
 
 def render(doc, blocks, base_dir="."):
