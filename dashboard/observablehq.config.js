@@ -13,6 +13,8 @@ export default {
     {name: "Our story", path: "/story"},
     {name: "About the data", path: "/about"}
   ],
+  // OFFLINE=1 builds a copy with .html links for a plain local web server (classroom fallback)
+  cleanUrls: !process.env.OFFLINE,
   sidebar: true,
   toc: false,
   pager: false,

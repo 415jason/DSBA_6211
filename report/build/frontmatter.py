@@ -16,7 +16,7 @@ TITLE_PAGE = [
             "",
             "Harper Clark, Tim Goncharov, Jason Labrecque, Matthew Sweeney, Chris Weihrauch",
             "",
-            "Draft of November 22, 2026",
+            "December 7, 2026",
         ],
     }),
 ]
@@ -125,7 +125,7 @@ DATA_METHODS = [
     ("numbers", [
         f"**Get the code:** clone the project repository ({REPO}). It holds the data build, the six chapter notebooks, the dashboard and this report's build scripts.",
         "**Set up Python:** install uv and run uv sync in the repository. This creates an environment with the exact package versions we used (Python 3.13, pandas 3.0, scikit-learn 1.9, statsmodels, imbalanced-learn, vaderSentiment and geopandas).",
-        "**Get the data:** download the seven processed files (the supplementary datasets submitted with this report, also in the team's shared folder) into data/processed/. To rebuild them from scratch instead, download the raw Inside Airbnb and outside files listed in Table B into data/raw/ and data/external/ and run notebooks/01_build_dataset.ipynb.",
+        "**Get the data:** unzip Processed_Data_for_Replication.zip, submitted with this report, and copy its seven files into data/processed/. To rebuild them from scratch instead, download the raw Inside Airbnb and outside files listed in Table B into data/raw/ and data/external/ and run notebooks/01_build_dataset.ipynb.",
         "**Run the chapter notebooks** in notebooks/: 02 (Chapter 1), 04 (Chapters 2 and 4), 03 (Chapter 3), 05 (Chapter 5) and 06 (Chapter 6). Each prints every number its chapter quotes and saves its figures under notebooks/figures/. On November 17 we reran all of them from scratch and compared every output with the authors' versions; they reproduce exactly, except the random forest and look-alike pricing in Chapters 2 and 4, which move in the second decimal with newer library versions.",
         "**Rebuild the dashboard (optional):** run python dashboard/scripts/build_data.py, then npm run build in dashboard/.",
     ]),
@@ -165,7 +165,7 @@ APPENDIX = [
         ["Chapter notebooks", "notebooks/02_market_overview.ipynb (Ch 1), 04_performance_drivers.ipynb (Ch 2 and 4), 03_reviews_text.ipynb (Ch 3), 05_world_cup.ipynb (Ch 5), 06_newcomer_feasibility.ipynb (Ch 6)"],
         ["Figures and output tables", "notebooks/figures/ and notebooks/chapter_outputs/"],
         ["Review notes (what was checked and changed on November 17)", "report/README.md"],
-        ["Supplementary datasets", "The seven processed files in data/processed/, submitted with this report"],
+        ["Supplementary datasets (submitted with this report)", "Supplementary_Outside_Data.zip: Broward extracts of every outside source in Table B, with a README of sources and filters. Processed_Data_for_Replication.zip: the seven processed files"],
     ], "Table E. Where to find each part of the project", None, [2.4, 4.1]),
     ("p", "The dashboard has eight pages: an overview with filters for city, bedrooms, property type, host type, distance to the beach and price; a demand map by month with a click-to-inspect breakdown of each area; supply and the pros' share; seasons and neighborhoods; what guests say; what drives performance; our story with a break-even calculator that uses Chapter 6's cost rules; and notes on the data."),
 ]
