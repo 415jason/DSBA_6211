@@ -175,7 +175,7 @@
    "x": 0.6,
    "y": 1.6,
    "w": 5.6,
-   "h": 4.3,
+   "h": 4,
    "barDir": "col",
    "barGapWidthPct": 55,
    "chartColors": [
@@ -238,7 +238,7 @@
    "x": 6.5,
    "y": 1.6,
    "w": 6.2,
-   "h": 4.3,
+   "h": 4,
    "barDir": "bar",
    "barGapWidthPct": 45,
    "chartColors": [
@@ -275,6 +275,130 @@
    "catAxisLineShow": true,
    "valAxisLineShow": false,
    "objectName": "negative topics chart"
+  }
+ },
+ {
+  "key": "main_importance_occupancy_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Occupancy model",
+    "labels": [
+     "Hot tub",
+     "Host type",
+     "Distance to airport",
+     "Distance to stadium",
+     "Self check-in",
+     "Distance to beach"
+    ],
+    "values": [
+     0.38,
+     0.45,
+     0.5,
+     0.69,
+     1.45,
+     1.46
+    ]
+   }
+  ],
+  "o": {
+   "x": 0.6,
+   "y": 1.55,
+   "w": 3.85,
+   "h": 3.35,
+   "barDir": "bar",
+   "barGapWidthPct": 40,
+   "chartColors": [
+    "127C8A"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "0.00",
+   "valAxisMinVal": 0,
+   "valAxisMaxVal": 1.825,
+   "showTitle": true,
+   "title": "Occupancy model",
+   "showLegend": false,
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "importance occupancy chart"
+  }
+ },
+ {
+  "key": "main_importance_revenue_chart",
+  "type": "bar",
+  "data": [
+   {
+    "name": "Revenue per bedroom model",
+    "labels": [
+     "Distance to beach",
+     "Room type",
+     "Property type",
+     "Distance to stadium",
+     "City",
+     "Self check-in"
+    ],
+    "values": [
+     0.059,
+     0.083,
+     0.095,
+     0.105,
+     0.11,
+     0.273
+    ]
+   }
+  ],
+  "o": {
+   "x": 4.55,
+   "y": 1.55,
+   "w": 3.85,
+   "h": 3.35,
+   "barDir": "bar",
+   "barGapWidthPct": 40,
+   "chartColors": [
+    "127C8A"
+   ],
+   "showValue": true,
+   "dataLabelPosition": "outEnd",
+   "dataLabelFormatCode": "0.000",
+   "valAxisMinVal": 0,
+   "valAxisMaxVal": 0.34125000000000005,
+   "showTitle": true,
+   "title": "Revenue per bedroom model",
+   "showLegend": false,
+   "catAxisLabelColor": "1B2A33",
+   "valAxisLabelColor": "5D7480",
+   "catAxisLabelFontSize": 12,
+   "valAxisLabelFontSize": 11,
+   "catAxisLabelFontFace": "+mn-lt",
+   "valAxisLabelFontFace": "+mn-lt",
+   "dataLabelFontFace": "+mn-lt",
+   "legendFontFace": "+mn-lt",
+   "titleFontFace": "+mn-lt",
+   "dataLabelFontSize": 12,
+   "dataLabelColor": "1B2A33",
+   "titleColor": "1B2A33",
+   "titleFontSize": 14,
+   "legendFontSize": 12,
+   "legendColor": "1B2A33",
+   "catAxisLineShow": true,
+   "valAxisLineShow": false,
+   "objectName": "importance revenue chart"
   }
  },
  {

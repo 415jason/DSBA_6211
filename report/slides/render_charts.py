@@ -21,7 +21,7 @@ INK, SLATE, GRID = "#1B2A33", "#5D7480", "#DCE6E8"
 HERE = Path(__file__).parent
 
 FMT = {
-    "0": lambda v: f"{v:.0f}", "0.000": lambda v: f"{v:.3f}", "+0.00": lambda v: f"{v:+.2f}",
+    "0": lambda v: f"{v:.0f}", "0.00": lambda v: f"{v:.2f}", "0.000": lambda v: f"{v:.3f}", "+0.00": lambda v: f"{v:+.2f}",
     '0.0"%"': lambda v: f"{v:.1f}%", '0"%"': lambda v: f"{v:.0f}%", '"$"#,##0': lambda v: f"${v:,.0f}",
 }
 AXFMT = {'"$"#,##0': lambda v, _: f"${v:,.0f}", "0%": lambda v, _: f"{v:.0%}"}
