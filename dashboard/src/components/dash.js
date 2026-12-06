@@ -69,7 +69,7 @@ export function filterPanel(D) {
   const s = saved();
   const st = D.static;
   const pick = (list, v) => (Array.isArray(v) ? v.filter((x) => list.includes(x)) : []);
-  const cities = ["All cities", ...st.city.labels.filter((c) => c !== "Other")];
+  const cities = ["All cities", ...st.city.labels.filter((c) => c !== "Other" && c !== "County Regional Facility")];
   const form = Inputs.form({
     city: Inputs.select(cities, {label: "City", value: cities.includes(s.city) ? s.city : "All cities"}),
     bed: Inputs.checkbox(["Studio", "1", "2", "3", "4", "5+"], {label: "Bedrooms", value: pick(["Studio", "1", "2", "3", "4", "5+"], s.bed)}),
@@ -251,7 +251,7 @@ export const CARD_TIPS = [
   ["Listings reviewed", "Listings that got at least one guest review that month, and how many reviews each got on average."],
   ["Listings", "Every Airbnb listing in this data collection that matches your filters. Short-term only: listings that require stays of 30 nights or more are left out."],
   ["Run by pros", "Share of these listings whose host account has 10 or more listings anywhere on Airbnb, not only in Broward."],
-  ["Active in", "Listings that got at least one guest review that month, our stand-in for listings that actually had guests."],
+  ["Had guests in", "Listings that got at least one guest review that month, our stand-in for listings that actually had guests."],
   ["Active", "Share of listings with at least one guest review in the past 12 months. No reviews in a year usually means no bookings."],
   ["Median nightly price", "The middle nightly price on the day the data was collected, for listings that are open and have a believable price. Prices change by season, and September is the low season."],
   ["Median booked nights", "Airbnb does not publish bookings, so this is an estimate: reviews in the past year, doubled (about half of guests leave a review), times the typical stay (at least 3 nights), capped at 255. This is the middle value among active listings."],
@@ -282,6 +282,16 @@ export const CARD_TIPS = [
   ["Break-even nights a year", "How many nights a year this home must be booked, at its typical nightly price, to cover the costs above."],
   ["Purchase price", "Zillow's typical home value for this property type in the ZIP codes where these listings are."],
 ];
+// Small "i" marker with a hover explanation, for table headers and chart titles.
+export function info(html, text) {
+  return html`<span class="info" tabindex="0" role="note" aria-label=${text} data-tip=${text}>i</span>`;
+}
+// Shown when the partial March 2026 scrape is selected.
+export function marchNote(html, snap) {
+  return snap === "2026-03-30"
+    ? html`<p class="scrape-note"><b>March 2026 is a partial scrape.</b> Inside Airbnb reached only about 55% of listings, and not at random, so its counts and medians are not comparable with the other dates.</p>`
+    : html`<span></span>`;
+}
 export function cardTip(title) {
   const t = String(title);
   const hit = CARD_TIPS.find(([k]) => t.startsWith(k));

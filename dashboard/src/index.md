@@ -5,7 +5,7 @@ title: Overview
 ```js
 import {Plot, Inputs, html} from "./components/libs.js";
 import {ColumnLayer} from "./components/mapstack.js";
-import {bytes, filterPanel, filterSummary, mask, snapRows, summarize, kpiCard, emptyNote, createMap, contextLayers, binCells, cellPanel, selectedLayer,
+import {marchNote, bytes, filterPanel, filterSummary, mask, snapRows, summarize, kpiCard, emptyNote, createMap, contextLayers, binCells, cellPanel, selectedLayer,
   fmtInt, fmtPct, fmtMoney, SNAP_LABEL, HOST_LABEL, HOST_COLOR, ACCENT} from "./components/dash.js";
 const D = await FileAttachment("data/listings.json").json();
 const REV = await FileAttachment("data/reviews.json").json();
@@ -17,6 +17,7 @@ const LM = await FileAttachment("data/landmarks.json").json();
   <p class="eyebrow">Broward County Airbnb · DSBA 6211 group project</p>
   <h1>Who wins Broward's Airbnb market?</h1>
   <p class="lede">Professional operators or independent hosts? How can an independent host compete? And is it still worth getting in?</p>
+  <p class="lede"><b>Short answer:</b> on bookings, neither side wins once similar listings are compared; independents compete on the stay itself; and buying in with a mortgage rarely pays. <a href="./story">See our story and try the numbers</a>.</p>
 </div>
 
 <div class="card">
@@ -46,6 +47,7 @@ const monthly = REV.months.filter((m) => m >= "2024-01").map((m) => {
 ```
 
 ```js
+display(marchNote(html, snap));
 display(emptyNote(html, s.listings));
 display(html`<div class="kpis">
   ${kpiCard(html, "Listings", fmtInt(s.listings), SNAP_LABEL[snap])}
@@ -76,7 +78,7 @@ function d3group(rows) {
   <div class="card">${resize((width) => Plot.plot({
     width, height: 330, marginLeft: 50,
     title: "Reviews per month: demand peaks every March, dips every September",
-    x: {type: "utc", label: null}, y: {grid: true, label: null},
+    x: {type: "utc", label: null}, y: {grid: true, label: null, ...(monthly.every((d) => !d.reviews) ? {domain: [0, 1]} : {})},
     marks: [
       Plot.areaY(monthly, {x: "month", y: "reviews", fill: ACCENT, fillOpacity: 0.14, curve: "monotone-x"}),
       Plot.lineY(monthly, {x: "month", y: "reviews", stroke: ACCENT, strokeWidth: 2, curve: "monotone-x"}),

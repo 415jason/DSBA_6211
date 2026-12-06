@@ -4,7 +4,7 @@ title: Seasons and neighborhoods
 
 ```js
 import {Plot, Inputs, html} from "./components/libs.js";
-import {bytes, filterPanel, filterSummary, mask, snapRows, summarize,
+import {info, bytes, filterPanel, filterSummary, mask, snapRows, summarize,
   fmtInt, fmtPct, fmtMoney, SNAP_LABEL, ACCENT} from "./components/dash.js";
 const D = await FileAttachment("data/listings.json").json();
 const REV = await FileAttachment("data/reviews.json").json();
@@ -12,7 +12,7 @@ const REV = await FileAttachment("data/reviews.json").json();
 
 <div class="hero">
   <p class="eyebrow">Trends · seasonality · neighborhood differences</p>
-  <h1>Half the year earns most of the money</h1>
+  <h1>March brings nearly twice the guests of September</h1>
   <p class="lede">Demand builds from November, peaks in March and bottoms out in September, the height of hurricane season. Compare cities, then see how listings perform from the beach inland.</p>
 </div>
 
@@ -47,7 +47,7 @@ const idx = [seasonIndex("All matching listings", () => true), ...compare.map((c
 
 <div class="card">${resize((width) => Plot.plot({
   width, height: 360, marginLeft: 50,
-  title: "Seasonal index of reviews, 2023 to 2025 average (100 = an average month)",
+  title: "Seasonal index of reviews, 2023 to 2025 average (100 = an average month; 130 means 30% more reviews than usual)",
   color: {legend: true, range: ["#F2F5F8", "#FF9F5A", "#4C7DFF", "#3FD0A8", "#FF6FB5", "#FFE08A"]},
   x: {domain: MONTHS, label: null}, y: {grid: true, label: "Index", domain: [50, 150]},
   marks: [
@@ -74,7 +74,7 @@ const beachTable = bands.map((b) => ({band: b, ...summarize(rows.filter((r) => r
 <div class="card">
   <h2 style="margin-top:0">By city, ${SNAP_LABEL[snap]}</h2>
   <div class="table-scroll">${html`<table class="nice">
-    <thead><tr><th>City</th><th>Listings</th><th>Pro share</th><th>Active share</th><th>Median price</th><th>Median nights</th><th>Median revenue</th><th>Revenue per bedroom</th></tr></thead>
+    <thead><tr><th>City</th><th>Listings</th><th>Pro share</th><th>Active share ${info(html, "Share of listings with at least one review in the past year.")}</th><th>Median price</th><th>Median nights</th><th>Median revenue</th><th>Revenue per bedroom ${info(html, "Estimated yearly revenue divided by bedrooms, so big and small homes compare fairly.")}</th></tr></thead>
     <tbody>${cityTable.map((d) => html`<tr><td>${d.city}</td><td>${fmtInt(d.listings)}</td><td>${fmtPct(d.pro)}</td><td>${fmtPct(d.active)}</td><td>${fmtMoney(d.price)}</td><td>${fmtInt(d.nights)}</td><td>${fmtMoney(d.revenue)}</td><td>${fmtMoney(d.rpb)}</td></tr>`)}</tbody>
   </table>`}</div>
 </div>

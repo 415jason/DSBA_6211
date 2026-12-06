@@ -5,7 +5,7 @@ title: Supply
 ```js
 import {Plot, Inputs, html} from "./components/libs.js";
 import {ColumnLayer} from "./components/mapstack.js";
-import {bytes, filterPanel, filterSummary, mask, snapRows, kpiCard, createMap, contextLayers, cellPanel, selectedLayer,
+import {marchNote, bytes, filterPanel, filterSummary, mask, snapRows, kpiCard, createMap, contextLayers, cellPanel, selectedLayer,
   fmtInt, fmtPct, SNAP_LABEL, HOST_LABEL, HOST_COLOR} from "./components/dash.js";
 const D = await FileAttachment("data/listings.json").json();
 const REV = await FileAttachment("data/reviews.json").json();
@@ -65,21 +65,21 @@ display(html`<div class="kpis">
   ${kpiCard(html, "Listings, Sep 2026", fmtInt(tot.sep), `${tot.sep >= tot.dec ? "+" : ""}${fmtPct(tot.sep / tot.dec - 1)} since December`)}
   ${kpiCard(html, "Entered since December", fmtInt(tot.entered), "new listings")}
   ${kpiCard(html, "Left since December", fmtInt(tot.left), `${fmtPct(tot.left / tot.dec)} of December's listings`)}
-  ${kpiCard(html, "Active in Aug 2026", fmtInt(active.at(-1).n), "listings with a guest that month")}
+  ${kpiCard(html, "Had guests in Aug 2026", fmtInt(active.at(-1).n), "listings with a guest that month")}
 </div>`);
 ```
 
 <div class="grid grid-cols-2">
   <div class="card">${resize((width) => Plot.plot({
     width, height: 320, marginLeft: 50,
-    title: "Listings by host type at each scrape",
+    title: "Listings by host type at each scrape (March 2026 was a partial scrape)",
     color: {domain: HOST_LABEL, range: HOST_COLOR, legend: true},
     x: {domain: Object.values(SNAP_LABEL), label: null}, y: {grid: true, label: "Listings"},
     marks: [Plot.barY(perSnap, {x: "snap", y: "n", fill: "host", order: HOST_LABEL, tip: true}), Plot.ruleY([0])]
   }))}</div>
   <div class="card">${resize((width) => Plot.plot({
     width, height: 320, marginLeft: 50,
-    title: "Active listings per month",
+    title: "Listings with guests per month (at least one review)",
     x: {type: "utc", label: null}, y: {grid: true, label: null},
     marks: [
       Plot.areaY(active, {x: "month", y: "n", fill: "#3FB8A8", fillOpacity: 0.15, curve: "monotone-x"}),
@@ -99,6 +99,7 @@ display(html`<div class="kpis">
 
 ```js
 const snap = view(Inputs.radio(D.snapshots, {label: "Map scrape", value: "2026-09-22", format: (s) => SNAP_LABEL[s]}));
+display(marchNote(html, snap));
 ```
 
 ```js

@@ -35,11 +35,11 @@ const tierScale = {domain: HOST_LABEL, range: HOST_COLOR};
 <div class="grid grid-cols-2">
   <div class="card">${resize((width) => Plot.plot({
     width, height: 250, marginLeft: 130,
-    title: "Average sentiment per listing (listings with 5+ reviews)",
-    x: {domain: [0.7, 0.85], grid: true, label: "Sentiment score (-1 to +1)"}, y: {domain: HOST_LABEL, label: null},
+    title: "Average sentiment per listing (listings with 5+ reviews). Score: -1 is very negative, +1 very positive; most reviews score high",
+    x: {domain: [0, 1], grid: true, label: "Sentiment score (-1 to +1, axis from 0)"}, y: {domain: HOST_LABEL, label: null},
     color: tierScale,
     marks: [
-      Plot.barX(byList, {y: "tier", x1: 0.7, x2: "average_sentiment", fill: "tier"}),
+      Plot.barX(byList, {y: "tier", x: "average_sentiment", fill: "tier"}),
       Plot.text(byList, {y: "tier", x: "average_sentiment", text: (d) => d.average_sentiment.toFixed(3) + "  (" + fmtInt(d.listing_count) + " listings)", dx: 6, textAnchor: "start", fill: "#E6EDF3"})
     ]
   }))}</div>
@@ -75,7 +75,7 @@ ${resize((width) => Plot.plot({
   title: `What reviews mention: all reviews vs negative reviews${negRow ? " from " + negFrom.toLowerCase() + " hosts" : ""}`,
   x: {grid: true, label: "% of reviews mentioning the topic", tickFormat: (d) => d + "%"},
   fy: {domain: order, label: null}, y: {domain: ["All reviews", "Negative reviews"], axis: null},
-  color: {domain: ["All reviews", "Negative reviews"], range: ["#5B8DB8", ACCENT], legend: true},
+  color: {domain: ["All reviews", "Negative reviews"], range: ["#5B8DB8", "#F27C7C"], legend: true},
   marks: [
     Plot.barX(topicRows, {fy: "topic", y: "group", x: "value", fill: "group", tip: {format: {x: ".1f", fy: false}}}),
     Plot.text(topicRows, {fy: "topic", y: "group", x: "value", text: (d) => d.value.toFixed(0) + "%", dx: 6, textAnchor: "start", fill: "#E6EDF3", fontSize: 11})
@@ -117,7 +117,8 @@ const cityOrder = cities.slice().sort((a, b) => {
   color: {scheme: "YlOrRd", domain: [0.69, 0.88], legend: true, label: "Sentiment"},
   marks: [
     Plot.cell(ct, {x: "tier", y: "city", fill: "mean", inset: 1.5, tip: {channels: {Reviews: "reviews"}, format: {fill: ".3f"}}}),
-    Plot.text(ct, {x: "tier", y: "city", text: (d) => d.mean.toFixed(2), fill: (d) => (d.mean < 0.8 ? "#0B1622" : "#F2F5F8"), fontSize: 11})
+    Plot.text(ct.filter((d) => d.mean < 0.8), {x: "tier", y: "city", text: (d) => d.mean.toFixed(2), fill: "#0B1622", fontSize: 11, fontWeight: 600}),
+    Plot.text(ct.filter((d) => d.mean >= 0.8), {x: "tier", y: "city", text: (d) => d.mean.toFixed(2), fill: "#F2F5F8", fontSize: 11, fontWeight: 600})
   ]
 }))}
 <p class="foot">Cities are sorted by how far single hosts lead pros. Single hosts score higher than pros in every city.</p>

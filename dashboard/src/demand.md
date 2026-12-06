@@ -47,7 +47,7 @@ const calSnap = Generators.input(snapIn);
 
 ```js
 const months = isCal ? CAL[calSnap].months : REV.months.filter((m) => m >= "2025-01");
-const startAt = isCal ? Math.min(3, months.length - 1) : Math.max(0, months.indexOf("2026-03"));
+const startAt = isCal ? 0 : Math.max(0, months.indexOf("2026-03"));
 const monthIn = Inputs.range([0, months.length - 1], {step: 1, value: startAt, label: "Month", width: 420});
 const monthIdx = Generators.input(monthIn);
 const playIn = Inputs.toggle({label: "Play"});
