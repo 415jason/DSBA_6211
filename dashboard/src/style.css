@@ -140,3 +140,14 @@ figure h2, figure > h2 { font-size: .98rem; font-weight: 600; color: #F2F5F8; }
   .pr-body output { min-width: 0; }
   .cp-row { grid-template-columns: 9em 1fr 4.4em; }
 }
+
+/* Hover explanations on number cards */
+.kpi.has-tip { position: relative; cursor: help; }
+.kpi .tip-i { display: inline-flex; align-items: center; justify-content: center; width: 1.05em; height: 1.05em; margin-left: .3em;
+  border: 1px solid currentColor; border-radius: 50%; font-size: .72rem; font-style: italic; font-weight: 700; opacity: .7; vertical-align: 1px; }
+.kpi.has-tip::after { content: attr(data-tip); position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
+  background: #F2F5F8; color: #0B1622; font-size: .82rem; line-height: 1.4; font-weight: 450; padding: .6rem .75rem; border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); min-width: 15rem; opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .12s ease, transform .12s ease; pointer-events: none; }
+.kpi.has-tip:hover::after, .kpi.has-tip:focus::after, .kpi.has-tip:focus-within::after { opacity: 1; visibility: visible; transform: none; }
+.kpi.has-tip:hover .tip-i, .kpi.has-tip:focus .tip-i { opacity: 1; }

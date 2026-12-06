@@ -243,8 +243,56 @@ export function summarize(rows) {
   };
 }
 
+// Plain-language explanation shown when hovering a number card. Keys match the start of the card title.
+export const CARD_TIPS = [
+  // Overview
+  ["Listings, Sep 2026", "Listings in the September 22, 2026 data that match your filters."],
+  ["Listings counted", "Listings matching your filters that had a booking calendar in that data collection."],
+  ["Listings reviewed", "Listings that got at least one guest review that month, and how many reviews each got on average."],
+  ["Listings", "Every Airbnb listing in this data collection that matches your filters. Short-term only: listings that require stays of 30 nights or more are left out."],
+  ["Run by pros", "Share of these listings whose host account has 10 or more listings anywhere on Airbnb, not only in Broward."],
+  ["Active in", "Listings that got at least one guest review that month, our stand-in for listings that actually had guests."],
+  ["Active", "Share of listings with at least one guest review in the past 12 months. No reviews in a year usually means no bookings."],
+  ["Median nightly price", "The middle nightly price on the day the data was collected, for listings that are open and have a believable price. Prices change by season, and September is the low season."],
+  ["Median booked nights", "Airbnb does not publish bookings, so this is an estimate: reviews in the past year, doubled (about half of guests leave a review), times the typical stay (at least 3 nights), capped at 255. This is the middle value among active listings."],
+  ["Median yearly revenue", "Estimated booked nights times the listing's nightly price on the day the data was collected. A rough guide, not actual payouts: it ignores fees and uses one day's price for the whole year."],
+  // Supply
+  ["Entered since December", "Listings in the September 2026 data that were not there in December 2025: new hosts or homes listed again."],
+  ["Left since December", "Listings that were there in December 2025 but gone by September 2026: removed, paused or delisted."],
+  // Demand map
+  ["Nights taken in", "Share of that month's nights already marked unavailable on listing calendars when the data was collected. This includes bookings and dates the host blocked, so it is an upper limit on bookings."],
+  ["Fullest city", "Among cities with at least 30 listings, the one with the highest share of nights taken that month."],
+  ["Quietest city", "Among cities with at least 30 listings, the one with the lowest share of nights taken that month."],
+  ["Reviews in", "Guest reviews written that month. Guests review about two weeks after checkout, so this follows stays."],
+  ["Same month last year", "Change in the number of reviews compared with the same month one year earlier."],
+  ["Most reviews per listing", "Among cities with at least 30 reviewed listings, the one whose listings got the most reviews each that month."],
+  // What guests say
+  ["Reviews analyzed", "English-language reviews scored for tone, January 2024 to August 2026."],
+  ["Positive", "A sentiment tool (VADER) rates the words of each review from -1 (very negative) to +1 (very positive). A score of +0.05 or higher counts as positive."],
+  ["Negative", "Reviews scored -0.05 or lower: clearly negative wording. Most complaints are about the unit itself, like air conditioning, cleanliness or missing items."],
+  ["Matches star ratings", "How closely a listing's average review tone lines up with its star rating, from 0 (no link) to 1 (perfect match). A high value means the tone score agrees with what guests rate."],
+  // What drives performance
+  ["Single vs pro, raw", "Difference in the share of the year booked between single-listing hosts and pros, with no adjustments. One point is about 3.65 nights a year."],
+  ["Single vs pro, similar listings", "The same comparison after accounting for city, room type, size, distance to the beach and amenities, so like is compared with like. This is the fair comparison."],
+  ["Small hosts vs pros", "Hosts with 2 to 9 listings compared with pros, after the same adjustments."],
+  ["Priced 20% above", "How many fewer nights a year a listing books when its price is 20% above the middle price of similar listings."],
+  // Our story calculator
+  ["Left each month", "Estimated monthly Airbnb income after Airbnb's fee, minus the mortgage, property tax, insurance, flood cover, registration and a hurricane reserve (plus HOA if you set it). Cleaning, utilities and repairs are not included, so the real number is lower."],
+  ["Same home on a 12-month lease", "What the same home would leave each month rented to one tenant for a year instead: fair market rent for these ZIP codes, minus 5% for vacancy and 8% for a property manager, minus the same ownership costs."],
+  ["Break-even nights a year", "How many nights a year this home must be booked, at its typical nightly price, to cover the costs above."],
+  ["Purchase price", "Zillow's typical home value for this property type in the ZIP codes where these listings are."],
+];
+export function cardTip(title) {
+  const t = String(title);
+  const hit = CARD_TIPS.find(([k]) => t.startsWith(k));
+  return hit ? hit[1] : "";
+}
+
 export function kpiCard(html, title, big, sub = "", cls = "") {
-  return html`<div class="card kpi"><h2>${title}</h2><div class="big ${cls}">${big}</div><div class="sub">${sub}</div></div>`;
+  const tip = cardTip(title);
+  return tip
+    ? html`<div class="card kpi has-tip" tabindex="0" data-tip=${tip} aria-label=${title + ". " + tip}><h2>${title} <span class="tip-i" aria-hidden="true">i</span></h2><div class="big ${cls}">${big}</div><div class="sub">${sub}</div></div>`
+    : html`<div class="card kpi"><h2>${title}</h2><div class="big ${cls}">${big}</div><div class="sub">${sub}</div></div>`;
 }
 
 // Shown instead of empty charts when the filters match nothing.
