@@ -5,7 +5,7 @@ title: Demand map
 ```js
 import {Plot, Inputs, html} from "./components/libs.js";
 import {ColumnLayer} from "./components/mapstack.js";
-import {bytes, filterPanel, filterSummary, mask, createMap, contextLayers, binCells, rampColor, cityRank, emptyNote, cellPanel, selectedLayer,
+import {kpiCard, bytes, filterPanel, filterSummary, mask, createMap, contextLayers, binCells, rampColor, cityRank, emptyNote, cellPanel, selectedLayer,
   monthName, fmtInt, fmtPct, SNAP_LABEL, ACCENT} from "./components/dash.js";
 const D = await FileAttachment("data/listings.json").json();
 const REV = await FileAttachment("data/reviews.json").json();
@@ -47,7 +47,7 @@ const calSnap = Generators.input(snapIn);
 
 ```js
 const months = isCal ? CAL[calSnap].months : REV.months.filter((m) => m >= "2025-01");
-const startAt = isCal ? Math.min(3, months.length - 1) : Math.max(0, months.indexOf("2026-03"));
+const startAt = isCal ? 0 : Math.max(0, months.indexOf("2026-03"));
 const monthIn = Inputs.range([0, months.length - 1], {step: 1, value: startAt, label: "Month", width: 420});
 const monthIdx = Generators.input(monthIn);
 const playIn = Inputs.toggle({label: "Play"});
@@ -115,7 +115,7 @@ const heightScale = measure === "Reviews" ? 14 : 2500 / maxShown;
 ```
 
 ```js
-const card = (title, big, sub, cls = "") => html`<div class="card kpi"><h2>${title}</h2><div class="big ${cls}">${big}</div><div class="sub">${sub}</div></div>`;
+const card = (title, big, sub, cls = "") => kpiCard(html, title, big, sub, cls);
 const yoyTxt = !isCal && kpi.yoy != null ? (kpi.yoy >= 0 ? "+" : "") + (kpi.yoy * 100).toFixed(0) + "%" : "n/a";
 // City ranking for this month: reviews per active listing, or share of nights taken.
 const ranks = (() => {

@@ -44,7 +44,7 @@ const odds = Object.fromEntries(M.newcomer_odds.map((d) => [d.group, d]));
 
 ## Is it worth buying in? Try the numbers
 
-<p class="lede">Pick a starter property and a revenue level. Revenue comes from established Broward listings of that type (Inside Airbnb estimates, scaled to full-year prices); costs follow the same rules as our Ch 6 model, including insurance, flood cover and a hurricane reserve.</p>
+<p class="lede">Pick a starter property and a revenue level. Revenue comes from established Broward listings of that type (Inside Airbnb estimates, scaled to full-year prices); costs include the mortgage, property tax, insurance, flood cover and a hurricane reserve. Revenue level means where your listing might land among similar established listings: the bottom 10% earned nothing, the top 10% the most. Use the sliders; typed values must stay inside each slider's range.</p>
 
 ```js
 const TYPES = Object.keys(M.types);
@@ -52,10 +52,10 @@ const LEVELS = [["0.1", "Bottom 10%"], ["0.25", "Bottom quarter"], ["0.5", "Typi
 const calc = view(Inputs.form({
   type: Inputs.radio(TYPES, {label: "Property", value: "1BR condo"}),
   level: Inputs.radio(LEVELS.map((d) => d[0]), {label: "Revenue", value: "0.5", format: (q) => LEVELS.find((d) => d[0] === q)[1]}),
-  down: Inputs.range([20, 100], {label: "Down payment, %", step: 5, value: 20}),
-  rate: Inputs.range([4, 8], {label: "Mortgage rate, %", step: 0.01, value: Math.round(M.rate * 10000) / 100}),
-  mult: Inputs.range([1, 2], {label: "Bookings multiplier", step: 0.1, value: 1}),
-  hoa: Inputs.range([0, 1800], {label: "HOA per month, $", step: 20, value: 0})
+  down: Inputs.range([5, 100], {label: "Down payment, %", step: 5, value: 20}),
+  rate: Inputs.range([2, 10], {label: "Mortgage rate, %", step: 0.01, value: Math.round(M.rate * 10000) / 100}),
+  mult: Inputs.range([0.5, 2.5], {label: "Bookings vs our estimate (1 = as estimated)", step: 0.1, value: 1}),
+  hoa: Inputs.range([0, 3000], {label: "HOA a month, $ (condos $440+)", step: 20, value: 0})
 }, {template: (inputs) => html`<div class="calc"><div class="calc-choices">${inputs.type}${inputs.level}</div><div class="calc-sliders">${inputs.down}${inputs.rate}${inputs.mult}${inputs.hoa}</div></div>`}));
 ```
 
@@ -170,7 +170,7 @@ const wc = [
   </div>
 </div>
 
-<p class="foot">Demand was real but small, early and local. For a newcomer, a one-off event is not a reason to buy; for an existing host near a venue, open event dates and price them fairly as soon as the schedule is known.</p>
+<p class="foot">Tournament nights are any night in the World Cup window; match nights are game days at Hard Rock Stadium. Demand was real but small, early and local. For a newcomer, a one-off event is not a reason to buy; for an existing host near a venue, open event dates and price them fairly as soon as the schedule is known.</p>
 
 <style>
 .answer h2 { margin: .2rem 0 .5rem; font-size: 1.25rem; color: #F2F5F8; }
