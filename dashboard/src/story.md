@@ -139,25 +139,25 @@ const oddsRows = ODDS_ORDER.flatMap((g) => [["earning", "Earning"], ["still_zero
   ]
 }))}</div>
 
-## The World Cup stress test
+## The World Cup case study
 
-<p class="lede">Hard Rock Stadium, just south of the county line, hosted seven matches in June and July 2026. It is the best test we have of whether a one-off event changes the math. It did not.</p>
+<p class="lede">Hard Rock Stadium, just south of the county line, hosted seven matches in June and July 2026. This is a case study of one event at one stadium: fans booked early, there was no late rush, and it does not change the math on buying.</p>
 
 ```js
 // From notebooks/05_world_cup.ipynb, section 5.3 A: share of nights already taken on Dec 28, 2025
 const wc = [
-  {band: "Near (within 10 mi)", night: "Ordinary night", value: 0.113}, {band: "Near (within 10 mi)", night: "Tournament night", value: 0.151}, {band: "Near (within 10 mi)", night: "Match night", value: 0.182},
-  {band: "Far (20+ mi)", night: "Ordinary night", value: 0.109}, {band: "Far (20+ mi)", night: "Tournament night", value: 0.112}, {band: "Far (20+ mi)", night: "Match night", value: 0.114}
+  {band: "Near (within 10 mi)", night: "Ordinary night", value: 0.113}, {band: "Near (within 10 mi)", night: "Other tournament night", value: 0.151}, {band: "Near (within 10 mi)", night: "Match night", value: 0.182},
+  {band: "Far (20+ mi)", night: "Ordinary night", value: 0.109}, {band: "Far (20+ mi)", night: "Other tournament night", value: 0.112}, {band: "Far (20+ mi)", night: "Match night", value: 0.114}
 ];
 ```
 
 <div class="grid grid-cols-3">
   <div class="card grid-colspan-2">${resize((width) => Plot.plot({
     width, height: 260, marginLeft: 50,
-    title: "Share of summer 2026 nights already taken on Dec 28, three weeks after the draw",
-    fx: {label: null}, x: {axis: null, domain: ["Ordinary night", "Tournament night", "Match night"]},
+    title: "Share of summer 2026 nights already taken on Dec 28, 2025 (our first snapshot)",
+    fx: {label: null}, x: {axis: null, domain: ["Ordinary night", "Other tournament night", "Match night"]},
     y: {grid: true, tickFormat: "%", label: null, domain: [0, 0.2]},
-    color: {domain: ["Ordinary night", "Tournament night", "Match night"], range: ["#5B8DB8", "#FF9F5A", "#F27C7C"], legend: true},
+    color: {domain: ["Ordinary night", "Other tournament night", "Match night"], range: ["#5B8DB8", "#FF9F5A", "#F27C7C"], legend: true},
     marks: [
       Plot.barY(wc, {fx: "band", x: "night", y: "value", fill: "night", tip: {format: {y: ".1%"}}}),
       Plot.text(wc, {fx: "band", x: "night", y: "value", text: (d) => (d.value * 100).toFixed(1) + "%", dy: -8, fill: "#E6EDF3"})
@@ -165,12 +165,12 @@ const wc = [
   }))}</div>
   <div>
     <div class="card kpi"><h2>Fans in the reviews</h2><div class="big">0.9%</div><div class="sub">of reviews in the tournament window mentioned the World Cup (1.5% within 10 miles)</div></div>
-    <div class="card kpi"><h2>Late rush near the stadium</h2><div class="big small">None</div><div class="sub">bookings came right after the December draw, not during the tournament</div></div>
+    <div class="card kpi"><h2>Late rush near the stadium</h2><div class="big small">None</div><div class="sub">event nights were already booked by Dec 28, our first snapshot; no extra rush came later</div></div>
     <div class="card kpi"><h2>Rebranding for the World Cup</h2><div class="big small">No gain</div><div class="sub">464 listings put it in the title; they were already growing faster before</div></div>
   </div>
 </div>
 
-<p class="foot">Tournament nights are any night in the World Cup window; match nights are game days at Hard Rock Stadium. Demand was real but small, early and local. For a newcomer, a one-off event is not a reason to buy; for an existing host near a venue, open event dates and price them fairly as soon as the schedule is known.</p>
+<p class="foot">Other tournament nights are the rest of the World Cup window (June 11 to July 19); match nights are game days at Hard Rock Stadium. In this case demand was real, early and local. For an existing host near a venue, open event dates early, at a fair price. The event added a few good nights, not a year of income.</p>
 
 <style>
 .answer h2 { margin: .2rem 0 .5rem; font-size: 1.25rem; color: #F2F5F8; }

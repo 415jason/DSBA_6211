@@ -1,15 +1,15 @@
-"""Chapter 5: The World Cup stress test (Tim Goncharov).
+"""Chapter 5: The World Cup case study (Tim Goncharov).
 
 Every number comes from notebooks/05_world_cup.ipynb; figures are the ones it saves.
 """
 F = "../../notebooks/figures/ch5/"
 
 BLOCKS = [
-    ("title", "Chapter 5: The World Cup Stress Test"),
+    ("title", "Chapter 5: The World Cup Case Study"),
     ("byline", ["Tim Goncharov", "DSBA 6211, Broward Airbnb Group Project", "November 22, 2026"]),
 
-    ("p", "Big events are the most common reason people give for buying a short-term rental: a festival, a playoff run, a World Cup. The 2026 World Cup gave us a rare chance to test that idea with our own data. Hard Rock Stadium in Miami Gardens, about a mile south of the Broward County line, hosted seven matches: four group-stage games on June 15, 21, 24 and 27, a Round of 32 game on July 3, a quarterfinal on July 11 and the third-place match on July 18 (CBS News Miami, 2026). The tournament ran from June 11 to July 19, 2026. The final draw on December 5, 2025 set the group-stage matchups, while knockout matchups were known only days before each game."),
-    ("p", "This chapter treats the World Cup as a stress test of the market rather than a normal year, which is why the other chapters set the June 2026 scrape aside. It asks four questions in order. Who bet on the World Cup? Did guests show up? Were nights booked, and at what price? And did the bet pay for the hosts who made it? The answer to each one shapes the advice in the last section: whether an independent host or a newcomer should buy or price a property around a one-off event."),
+    ("p", "Hosts near a venue often count on big events, such as a festival, a playoff run or a World Cup. The 2026 World Cup gave us a rare chance to look at one such event with our own data. Hard Rock Stadium in Miami Gardens, about a mile south of the Broward County line, hosted seven matches: four group-stage games on June 15, 21, 24 and 27, a Round of 32 game on July 3, a quarterfinal on July 11 and the third-place match on July 18 (CBS News Miami, 2026). The tournament ran from June 11 to July 19, 2026. FIFA announced the match dates and venues on February 4, 2024; the final draw on December 5, 2025 set the group-stage matchups, while knockout matchups were known only days before each game."),
+    ("p", "This chapter treats the World Cup as a case study of one event at one stadium, not a normal year and not a general rule, which is why the other chapters set the June 2026 scrape aside. It asks four questions in order. Who bet on the World Cup? Did guests show up? Were nights booked, and at what price? And did the bet pay for the hosts who made it? The answer to each one shapes the advice in the last section: how an independent host near a venue should handle a one-off event, and whether it changes the case for buying."),
     ("p", "The analysis uses the team's cleaned Inside Airbnb data for Broward County (Inside Airbnb, 2026): the four listing scrapes, the full review history, and the nightly calendars from the December 2025, March 2026 and June 2026 scrapes, each of which saw the tournament nights before they happened. Every figure and number in this chapter is produced by the companion notebook, 05_world_cup.ipynb. Host type follows the team standard: single hosts have one listing, small hosts two to nine, and professional (pro) hosts ten or more, counting all of a host's listings in every market."),
 
     ("h2", "5.1 Who bet on the World Cup?"),
@@ -37,8 +37,8 @@ BLOCKS = [
     ("h2", "5.3 Were nights booked, and at what price?"),
     ("p", "Each scrape records every one of the next 365 nights as open or taken. \"Taken\" means booked or blocked by the host, since the calendar cannot tell the two apart. Listings near the stadium can be busier for reasons unrelated to soccer, so we never compare near and far listings directly. Instead we use **difference-in-differences**, the method from the correlation versus causation lecture: we measure how much more often tournament nights were taken than ordinary nights near the stadium (within 10 miles, mostly Hollywood and Hallandale Beach), and subtract the same difference for far listings (more than 20 miles away). Day-of-week controls keep weekends from looking like soccer, and uncertainty is grouped by host."),
     ("p", "The method rests on one assumption: without the World Cup, near and far nights would have moved alike. We tested it with **placebo windows**, running the same comparison on blocks of ordinary summer nights with no tournament. If those showed effects as large as the real one, the real one would not be believable."),
-    ("h3", "Early bookings, right after the draw"),
-    ("p", "On December 28, 2025, three weeks after the draw, near-stadium listings already had about 3 more percentage points of their tournament nights taken than far listings, relative to ordinary nights (3.6 points across June to September nights, 95% confidence interval 0.8 to 6.3; 2.9 points, 1.1 to 4.7, counting June and July nights only), plus another 2.8 points on match nights (1.5 to 4.2). Table 1 shows the raw shares behind that estimate. The placebo windows ranged from -1.2 to +1.6 points, so the early signal stands out from normal variation."),
+    ("h3", "Early bookings, already in place by December 28"),
+    ("p", "On December 28, 2025, three weeks after the draw, near-stadium listings already had about 3 more percentage points of their tournament nights taken than far listings, relative to ordinary nights (3.6 points across June to September nights, 95% confidence interval 0.8 to 6.3; 2.9 points, 1.1 to 4.7, counting June and July nights only), plus another 2.8 points on match nights (1.5 to 4.2). Table 1 shows the raw shares behind that estimate. The placebo windows ranged from -1.2 to +1.6 points, so the early signal stands out from normal variation. Because the match dates were public from February 2024 and our first calendar is from December 28, we cannot tell how many of these bookings came before the draw and how many after."),
     ("table", ["Nights June to September 2026", "Ordinary night", "Other tournament night", "Match night"],
      [["Near the stadium (within 10 mi)", "11.3%", "15.1%", "18.2%"],
       ["Far from the stadium (20+ mi)", "10.9%", "11.2%", "11.4%"]],
@@ -54,7 +54,7 @@ BLOCKS = [
     ("p", "We followed the same listings' prices across the March, June and September scrapes (Figure 5). From March to June, near-stadium listings cut prices less than far ones (-2.7% on average vs -7.4%). By September they had fallen further (-16.4% vs -8.9%), ending about 3.6% below far listings relative to March. Within 10 miles, the third of listings that raised prices by more than 5% between March and June filled 32.4% of their open tournament nights, against 37.7% for the rest (an adjusted 5.2 points fewer). This is an association, not proof that higher prices cost bookings, since the scrape-day price can itself depend on which nights were still unsold. Match nights carried no minimum-stay premium: they required the same minimum stay as other July nights."),
     ("figure", F + "5_3_prices.png", "Figure 5. Nightly price index for the same listings, by distance to the stadium (March 2026 = 100)",
      "Note. Geometric mean of each listing's scrape-day price. The March and June scrapes fell on Easter week and the July 4th week, so seasonal pricing may explain part of the pattern. Source: author's calculations from Inside Airbnb (2026)."),
-    ("p", "**What 5.3 shows:** the World Cup produced real but modest demand that arrived early, right after the draw, close to the stadium and mostly on match nights. There was no late rush, and near-stadium hosts who held prices high did not fill more nights."),
+    ("p", "**What 5.3 shows:** the World Cup produced real but modest demand that was already in place by our first snapshot on December 28, close to the stadium and mostly on match nights. There was no late rush, and near-stadium hosts who held prices high did not fill more nights."),
 
     ("h2", "5.4 Did the bet pay for the hosts who rebranded?"),
     ("p", "We compared rebranded listings with comparable listings that did not rebrand: same distance band, bedrooms, room type, host type, Superhost status and past reviews. Rebranded listings did get more reviews during the tournament, about 0.17 log points more relative to the same dates in 2025 (2.45 vs 1.87 reviews per listing). A log point difference of 0.17 is roughly 18%."),
@@ -62,17 +62,18 @@ BLOCKS = [
     ("p", "**What 5.4 shows:** rebranding marked hosts who were already doing well. The title change itself showed no measurable extra gain."),
 
     ("h2", "5.5 What this means for our client"),
-    ("p", "For an independent host or a newcomer deciding whether a mega-event is worth betting on, the World Cup offers four lessons."),
+    ("p", "For an independent host or a newcomer, this one event at one stadium offers four lessons. They describe this case, not a general rule."),
     ("numbers", [
-        "**Event demand was real but small, early and local.** It showed up in December, three weeks after the draw, within about 10 miles of the stadium, and was strongest on match nights. Fans were about 1% of reviews.",
+        "**Event demand was real but small, early and local.** It was already visible in our first calendar, on December 28, 2025, within about 10 miles of the stadium, and was strongest on match nights. Fans were about 1% of reviews.",
         "**There was no late rush.** Near-stadium hosts held prices up into the tournament without filling more nights, and those who raised prices most filled fewer. Prices then fell further by September.",
         "**Marketing the event showed no measurable payoff.** Hosts who put the World Cup in their title were already growing faster before the tournament.",
-        "**Do not buy or price a property for a one-off event.** For an existing host near a venue, the timing suggests opening event dates at a fair price as soon as the schedule is known, rather than waiting for a late rush. This is an inference from when the bookings came; we did not test whether hosts who opened early did better.",
+        "**One event added a few good nights, not a year of income.** For an existing host near a venue, the timing suggests opening event dates early at a fair price, rather than waiting for a late rush. This is an inference from when the bookings came; we did not test whether hosts who opened early did better.",
     ]),
     ("p", "This is consistent with outside reporting. Short-term rental revenue in the Miami area rose during the tournament mostly through higher rates rather than more nights (Hotel Online, 2026), and Chapter 1 reaches the same conclusion from the hotel and tourism data. For the question this project asks, whether it is still worth getting in, the World Cup does not change Chapter 6's answer: a one-time event adds a few good nights, not a year of income."),
 
     ("h2", "Limitations"),
     ("bullets", [
+        "Our first calendar is from December 28, 2025, three weeks after the draw and almost two years after the match dates were announced, so we cannot see when the early bookings were made.",
         "Hard Rock Stadium is in Miami-Dade County, which is outside our data, so the listings closest to it are not observed.",
         "The calendar cannot tell booked nights from nights the host blocked, and group-stage nights (June 11 to 28) are invisible after the March scrape.",
         "The June scrape sees the remaining tournament nights only at short notice, so a late rush cannot be fully separated from normal short-notice differences between near and far listings.",
