@@ -174,7 +174,7 @@ def ch6():
 # ---------------------------------------------------------------- Chapter 5
 def ch5():
     from ch5 import BLOCKS, F
-    out = chapter_head("Chapter 5: The World Cup Stress Test", "Tim Goncharov", "November 22, 2026")
+    out = chapter_head("Chapter 5: The World Cup Case Study", "Tim Goncharov", "November 22, 2026")
     for b in BLOCKS:
         if b[0] in ("title", "byline"):
             continue
